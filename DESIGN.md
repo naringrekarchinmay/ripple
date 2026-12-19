@@ -22,6 +22,8 @@ colors:
   rule-2-dark: "#1c252b"
   vermilion: "#e2401a"
   vermilion-dark: "#ff5a32"
+  vermilion-text: "#b8300d"
+  vermilion-text-dark: "#ff6a45"
   heat-1: "#ffe1a6"
   heat-1-dark: "#4a3410"
   heat-2: "#ffb000"
@@ -180,6 +182,8 @@ A near-monochrome ink-on-paper palette with one warm sequential ramp reserved fo
 ### Primary
 - **Vermilion** (`vermilion` / `vermilion-dark`): the finding. Headline emphasis (the percentages in the hero headline), the signals series in every cause chart, the predicted line in model charts, the billboard figure, hover on links and the primary button, the selected incident's rider-hours, ripple rings and hot-station dots on the map, the range accent on scrubbers, and the replay's lit disruption segment and glow.
 
+- **Vermilion Text** (`vermilion-text` / `vermilion-text-dark`, `--verm-t`): the same finding, darkened for small text so it clears 4.5:1 on paper, paper-2 and slate water. Marks (lines, dots, bars, rings) keep `vermilion`; any vermilion text under 24px uses `vermilion-text`.
+
 ### Secondary: the Heat Ramp
 - **Pale Amber** (`heat-1`), **Signal Amber** (`heat-2`), **Hot Vermilion** (`heat-3`), **Deep Crimson** (`heat-4`): a four-stop sequential ramp for rider-hours lost. On the map it is interpolated per segment (`heat(t)` in `js/util.js`), with stroke width growing with value (up to 18px) and alpha 205 in light, 110 to 240 in dark. The hour-by-day heat grid, replay station dots, legend ramp and the percentile bar all draw from it. Single-value bars use `heat-3`. In dark the low stop drops to a dim umber so low values recede into the dark ground instead of glowing.
 
@@ -211,7 +215,7 @@ A near-monochrome ink-on-paper palette with one warm sequential ramp reserved fo
 **Character:** A news grotesk set heavy and tight for headlines, figures and every control, so numbers hit like headlines; a quiet text serif reserved for the sentences that explain them.
 
 ### Hierarchy
-- **Billboard** (900, clamp(64px, 9vw, 128px), 0.9, -0.05em, vermilion): one per major section at most, the section's headline number, with an 800-weight ink sub-line beneath.
+- **Billboard** (900, clamp(64px, 9vw, 128px), 0.9, -0.05em, vermilion): reserved, at most one on the whole page. Currently unused: key multiples are written as on-chart annotations instead, so no figure competes with a section headline.
 - **Display** (800, clamp(32px, 3.7vw, 48px), 1.04, -0.032em, max 19ch): the hero finding only; `em` inside it is upright vermilion, not italic.
 - **Headline** (800, clamp(30px, 3.6vw, 46px), 1.06, -0.025em, max 22ch, balanced): each section's finding, stated as a sentence.
 - **Figure** (800, clamp(26px, 2.6vw, 34px), 1.05, -0.03em): hero figure strip; model cards step up to 900 at clamp(30px, 3.2vw, 42px); in-tool results at 22px.
@@ -251,6 +255,9 @@ The page is flat paper. Depth exists only where something floats over the map: t
 Small, practical corners. Bars, heat cells and inline label backings take 2 to 3px; buttons, inputs, nav links and the tooltip 6px; the legend, ask input and replay bar 8px; map overlays and the triage card 10px; the replay and ask panels 12px; chips, tags and route bullets are full pills or circles. Lines on the map use rounded joints; heat strokes keep square caps so segments butt cleanly. Rules are 1px hairlines, with a 2px ink rule as the one heavy line that opens a figure strip.
 
 ## Components
+
+### Pipeline
+The prediction section shows the three models as a number-free sequence: three columns under a 2px ink rule, joined by ink arrowheads on the rule. Each step has a title, one serif sentence on what it does, and its accuracy as a Franklin sentence with the figure in 800 ink, not as a big number.
 
 ### Buttons
 Decisive and ink-solid.

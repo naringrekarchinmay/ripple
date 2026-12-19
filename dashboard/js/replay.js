@@ -80,8 +80,8 @@ export async function replay() {
     cur = incs[i]; t = 0; S = prep(cur);
     list.querySelectorAll('button').forEach(b => { b.classList.toggle('on', +b.dataset.i === i); b.setAttribute('aria-selected', +b.dataset.i === i); });
     info.innerHTML = `<div class="rbar"><div class="rtitle"><b>${esc(cur.where || cur.cause_label)}</b><span>${fmtDate(cur.start, true)} · ${esc(cur.cause_label)} ${bullets(cur.routes)}</span></div>
-      <div class="rstats"><div><b data-live="riders">0</b><span>riders on affected lines</span></div>
-      <div><b data-live="rh">0</b><span>rider-hours lost, est.</span></div>
+      <div class="rstats"><div><b data-live="riders">0</b><span>riders on affected lines so far</span></div>
+      <div><b data-live="rh">0</b><span>rider-hours lost so far, est.</span></div>
       <div><b>${dur(cur.dur)}</b><span>${cur.observed_duration ? 'until resolved' : 'predicted'}</span></div></div></div>
       <p class="rkey">Lit track: how far the delay has spread · dots: where riders on those trips were starting or heading, sized by riders</p>`;
     deckgl.setProps({ initialViewState: fitTo(cur) });

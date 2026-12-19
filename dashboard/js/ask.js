@@ -58,7 +58,7 @@ function tools() {
 const SUGGEST = [
   ['Which lines lost the most rider-hours to signal problems?', async () => {
     const r = (await tools()[2].execute({ group_by: 'route', cause: 'signals' })).slice(0, 5);
-    return `Signal and switch problems cost these lines the most rider-hours in 2026:\n${r.map((x, i) => `${i + 1}. ${x.key} line — ${short(x.rider_hours)} rider-hours over ${fmt(x.count)} disruptions`).join('\n')}`;
+    return `Signal and switch problems cost these lines the most rider-hours in 2026:\n${r.map((x, i) => `${i + 1}. ${x.key} line: ${short(x.rider_hours)} rider-hours over ${fmt(x.count)} disruptions`).join('\n')}`;
   }],
   ['What was the worst disruption in October?', async () => {
     const r = await tools()[1].execute({ month: '2026-10', limit: 1 }); const x = r.top[0];
@@ -77,10 +77,14 @@ const SUGGEST = [
 export function askUI() {
   const log = $('#log'), form = $('#askForm'), input = $('#askIn'), qs = $('#qs');
   const history = [];
-  const add = (role, html) => { const d = document.createElement('div'); d.className = `msg ${role}`; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
-  add('a', 'Ask about any 2026 disruption, line, station, cause or hour, or paste an alert to size it. Answers come from this page\'s data.');
+  const add = (role, html) => { log.querySelector('.empty')?.remove(); const d = document.createElement('div'); d.className = `msg ${role}`; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
   qs.innerHTML = SUGGEST.map(([q], i) => `<button type="button" class="chip" data-q="${i}">${esc(q)}</button>`).join('');
-  getSample(3000).then(s => { $('#askMeta').textContent = s ? 'Claude answers with tool calls over this page\'s data: every 2026 disruption, the rankings and the models.' : 'Suggested questions are answered from the page\'s data. Free-form questions need live AI, which this view does not offer.'; });
+  form.hidden = true;
+  const empty = add('a', 'The answer appears here.'); empty.classList.add('empty');
+  getSample(3000).then(s => {
+    if (s) { form.hidden = false; $('#askMeta').textContent = 'Claude answers with tool calls over this page\'s data: every 2026 disruption, the rankings and the models. Ask anything, or start with a question below.'; }
+    else $('#askMeta').textContent = 'Pick a question; the answer is computed from this page\'s data. When the page runs with live AI, you can also ask your own.';
+  });
   qs.addEventListener('click', async e => {
     const b = e.target.closest('[data-q]'); if (!b) return;
     b.remove(); if (!qs.children.length) qs.hidden = true;

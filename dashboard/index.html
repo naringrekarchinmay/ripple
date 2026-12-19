@@ -60,8 +60,8 @@
     <a href="#predict">Prediction</a>
     <a href="#ridership">Ridership</a>
     <a href="#trust">Method</a>
-    <a href="#brief">Brief</a>
     <a href="#ask">Ask Ripple</a>
+    <a href="#brief">Brief</a>
   </div>
 </nav>
 
@@ -79,14 +79,12 @@
         <div class="slope-wrap"><svg class="chart" id="slope" role="img" aria-label="Slope chart comparing each cause's share of incidents with its share of rider-hours"></svg></div>
       </div>
       <div class="panel reveal">
-        <div class="bill"><span data-k="sig_x">4.8×</span><small>rider-hours per signal failure compared with a train mechanical problem</small></div>
-        <div class="rows" id="perIncident" style="margin-top:28px"></div>
-        <p class="note" style="margin-top:10px">Average rider-hours lost per incident, 2026.</p>
-        <h3 style="margin-top:28px">The ranking holds under every assumption we tested</h3>
-        <p class="note">Signals' share of rider-hours when the delay model's constants are changed.</p>
-        <div class="sens" id="sens"></div>
+        <h3>How often, and how costly each time</h3>
+        <p class="note">Each dot is a cause: incidents in 2026 (across, log scale) against average rider-hours per incident (up). Dot area is total rider-hours.</p>
+        <svg class="chart" id="freqCost" role="img" aria-label="Scatter of causes: number of incidents against rider-hours per incident"></svg>
       </div>
     </div>
+    <p class="sensline reveal" id="sens"></p>
   </div>
 </section>
 
@@ -115,7 +113,7 @@
 </section>
 
 <section class="band" id="replay">
-  <div class="wrap">
+  <div class="wrap wide">
     <div class="head reveal">
       <h2>Watch one disruption spread through the network.</h2>
       <p class="lede">Pick one of 2026's costliest disruptions. Ripple lights the line, traces the trips that ran through the trouble, and plays the official alerts in order.</p>
@@ -144,7 +142,7 @@
       <h2>Size a disruption the moment its first alert goes out.</h2>
       <p class="lede">Three models run in sequence on the alert's text: a classifier reads the cause and severity, a parser finds the station and direction, and a gradient-boosted model predicts how long it will last. Ripple then counts the riders on that part of the network at that hour.</p>
     </div>
-    <div class="mcards reveal" id="mcards"></div>
+    <ol class="pipe reveal" id="pipe" aria-label="How a new alert is sized"></ol>
     <div class="grid2" style="margin-top:48px">
       <div class="panel reveal">
         <h3>Predicted vs actual duration, held-out disruptions</h3>
@@ -153,9 +151,9 @@
       </div>
       <div class="panel reveal">
         <h3>Where the accuracy comes from</h3>
-        <p class="note">Average error in minutes on the test period. Lower is better.</p>
+        <p class="note">Mean absolute error in minutes on the test period. Lower is better.</p>
         <div class="cmp" id="durCmp"></div>
-        <p class="note" style="margin-top:14px">Most of the gain comes from structuring the alert text with AI. Knowing the cause and severity cuts error more than the model itself does on top of them. The model adds most for spotting long disruptions: AUC <span data-k="auc">0.80</span> for "over 45 minutes" against <span data-k="auc_b">0.77</span>.</p>
+        <p class="note" style="margin-top:14px" id="cmpNote"></p>
       </div>
     </div>
   </div>
@@ -174,10 +172,10 @@
         <select id="stSel" aria-label="Station"></select>
         <svg class="chart" id="fcChart" role="img" aria-label="Actual and expected daily entries" style="margin-top:12px"></svg>
         <div class="keyrow" style="margin-top:8px"><span style="--c:var(--ink)">Actual, 7-day avg</span><span style="--c:var(--verm)">Expected, 7-day avg</span></div>
+        <p class="note" style="margin-top:14px">The expected line misses a typical station-day by <b data-k="wape">7.3%</b>, against <span data-k="wape_b">11.9%</span> for a "same day last week" guess.</p>
       </div>
       <div class="panel reveal">
-        <div class="bill"><span data-k="wape">7.3%</span><small>average daily error per station, against <span data-k="wape_b">11.9%</span> for "same day last week"</small></div>
-        <h3 style="margin-top:28px">Station shortfalls, and what explains them</h3>
+        <h3>Station shortfalls, and what explains them</h3>
         <p class="note">Station-days at least 20% below expected beyond the citywide swing, 2026.</p>
         <div class="explain" id="explain"></div>
         <div class="keyrow" id="explainKey"></div>
@@ -190,7 +188,7 @@
 <section class="band alt" id="trust">
   <div class="wrap">
     <div class="head reveal">
-      <h2>Checked against the MTA's own measure of lost time.</h2>
+      <h2>Ripple moves with the MTA's own measure of lost time.</h2>
       <p class="lede">The MTA publishes how much extra time riders spend on each line each month, measured from fare-card data. Ripple's incident-by-incident estimate rises and falls with it, though it is smaller by design: it counts only time lost to logged, unplanned disruptions.</p>
     </div>
     <div class="grid2">
@@ -200,30 +198,35 @@
         <svg class="chart" id="scatter" role="img" aria-label="Scatter plot of Ripple estimates against MTA excess journey time"></svg>
       </div>
       <div class="panel reveal">
-        <div class="rows" id="trustRows" style="gap:14px"></div>
+        <div class="tprose" id="trustRows"></div>
       </div>
     </div>
     <div class="caveats reveal" id="caveats"></div>
   </div>
 </section>
 
+<section class="band alt" id="ask">
+  <div class="wrap askband">
+    <div class="reveal">
+      <h2>Ask Ripple</h2>
+      <p class="note" style="margin:10px 0 18px" id="askMeta">Questions are answered from this page's data: every 2026 disruption, the rankings and the models.</p>
+      <div class="qs" id="qs"></div>
+    </div>
+    <div class="ask reveal">
+      <div class="log" id="log" aria-live="polite"></div>
+      <form id="askForm"><input id="askIn" name="askIn" placeholder="e.g. Which lines lost the most rider-hours to police activity?" aria-label="Question"><button class="go" type="submit">Ask</button></form>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="brief">
-  <div class="wrap grid2">
+  <div class="wrap briefband">
     <div class="reveal">
       <h2>The brief</h2>
-      <p class="note" style="margin:10px 0 24px" id="briefMeta">Drafted by Claude from the figures on this page.</p>
-      <div class="brief" id="briefText"></div>
+      <p class="note" style="margin-top:10px" id="briefMeta">Drafted by Claude from the figures on this page.</p>
       <div class="trow"><button class="chip" type="button" id="regen" hidden>Redraft with live AI</button></div>
     </div>
-    <div class="reveal" id="ask">
-      <h2>Ask Ripple</h2>
-      <p class="note" style="margin:10px 0 24px" id="askMeta">Questions are answered from this page's data: every 2026 disruption, the rankings and the models.</p>
-      <div class="ask">
-        <div class="log" id="log"></div>
-        <div class="qs" id="qs"></div>
-        <form id="askForm"><input id="askIn" name="askIn" placeholder="e.g. Which lines lost the most rider-hours to police activity?" aria-label="Question"><button class="go" type="submit">Ask</button></form>
-      </div>
-    </div>
+    <div class="brief reveal" id="briefText"></div>
   </div>
 </section>
 </main>

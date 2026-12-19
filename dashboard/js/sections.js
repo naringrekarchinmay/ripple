@@ -59,19 +59,44 @@ export function causes(s, sens) {
       g.addEventListener('mouseleave', () => tip(null));
     });
   });
-  const per = [...s.causes].filter(c => c.n > 50).sort((a, b) => b.rh_per - a.rh_per).slice(0, 7);
-  const pm = per[0].rh_per;
-  $('#perIncident').innerHTML = per.map(c => `<div class="row" style="grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px"><span style="font-size:13px">${esc(c.label)}</span>
-    <div class="bar"><i style="transform:scaleX(${c.rh_per / pm});background:${c.cause === 'signals' ? 'var(--verm)' : 'var(--ink-3)'}"></i></div><span class="v">${fmt(c.rh_per)}</span></div>`).join('');
-  $('#sens').innerHTML = sens.map((x, i) => `<div class="${i ? '' : 'base'}"><b>${pct(x.shares.signals)}</b>${esc(x.scenario)}<br>${i ? '' : ''}rank #${x.rank.indexOf('signals') + 1}</div>`).join('');
+  const fc = $('#freqCost'), pts = s.causes.filter(c => c.n > 50), mech = pts.find(c => c.cause === 'train_mechanical');
+  observe(fc, w => {
+    const h = Math.max(320, Math.min(440, w * 0.78)), p = { l: 64, r: 18, t: 18, b: 40 };
+    const lx = v => Math.log10(v), xs = pts.map(c => lx(c.n));
+    const x = lin(Math.min(...xs) - 0.08, Math.max(...xs) + 0.08, p.l, w - p.r);
+    const ymax = Math.max(...pts.map(c => c.rh_per)) * 1.12, y = lin(0, ymax, h - p.b, p.t);
+    const rMax = Math.max(...pts.map(c => c.rh)), rad = c => 3 + 15 * Math.sqrt(c.rh / rMax);
+    let o = ticks(ymax, 4).map(t => `<g class="grid"><line x1="${p.l}" x2="${w - p.r}" y1="${y(t)}" y2="${y(t)}"/></g><text x="${p.l - 8}" y="${y(t) + 4}" text-anchor="end">${fmt(t)}</text>`).join('');
+    for (const v of [100, 300, 1000, 3000]) { const X = x(lx(v)); if (X > p.l && X < w - p.r) o += `<text x="${X}" y="${h - p.b + 16}" text-anchor="middle">${fmt(v)}</text>`; }
+    o += `<text x="${(p.l + w - p.r) / 2}" y="${h - 4}" text-anchor="middle">Incidents, 2026</text><text transform="translate(12 ${(p.t + h - p.b) / 2}) rotate(-90)" text-anchor="middle">Rider-hours per incident</text>`;
+    // Label only the causes the argument turns on; the crowded low-cost cluster keeps its tooltips.
+    const named = { signals: ['Signals & switches', 'l'], weather: ['Weather', 'r'], train_mechanical: ['Train mechanical, the most common', 'b'], person_on_track: ['Person on tracks', 'r'] };
+    for (const c of [...pts].sort((a, b) => b.rh - a.rh)) {
+      const sig = c.cause === 'signals', X = x(lx(c.n)), Y = y(c.rh_per), r = rad(c);
+      o += `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${r.toFixed(1)}" fill="${sig ? 'var(--verm)' : 'var(--ink-3)'}" fill-opacity="${sig ? 0.9 : 0.28}" stroke="${sig ? 'var(--verm)' : 'var(--ink-3)'}" stroke-width="1"><title>${esc(c.label)}: ${fmt(c.n)} incidents, ${fmt(c.rh_per)} rider-hours each, ${short(c.rh)} in total</title></circle>`;
+      if (named[c.cause] && w > 360) {
+        const [txt, side] = named[c.cause];
+        const tx = side === 'r' ? X + r + 6 : side === 'l' ? X - r - 6 : X, ty = side === 'b' ? Y + r + 15 : Y + 4;
+        o += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${side === 'r' ? 'start' : side === 'l' ? 'end' : 'end'}" ${sig ? 'class="t-verm" font-weight="700"' : 'class="t-ink"'}>${esc(txt)}</text>`;
+      }
+    }
+    const sg = pts.find(c => c.cause === 'signals');
+    if (sg && mech && w > 420) {
+      const X = x(lx(sg.n)), Y = y(sg.rh_per) - rad(sg) - 12;
+      o += `<text x="${X.toFixed(1)}" y="${(Y - 14).toFixed(1)}" text-anchor="middle" class="t-verm" style="font-size:12.5px;font-weight:700">Frequent and costly:</text><text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" text-anchor="middle" class="t-verm" style="font-size:12.5px;font-weight:700">${fmt(sg.n)} incidents × ${fmt(sg.rh_per)} rider-hours</text>`;
+    }
+    fc.setAttribute('viewBox', `0 0 ${w} ${h}`); fc.setAttribute('height', h); fc.innerHTML = o;
+  });
+  const shares = sens.map(x => x.shares.signals), first = sens.every(x => x.rank[0] === 'signals');
+  $('#sens').innerHTML = `<b>The ranking holds under every assumption we tested.</b> Across ${sens.length} versions of the delay model, signals take ${pct(Math.min(...shares))} to ${pct(Math.max(...shares))} of rider-hours and ${first ? 'rank first every time' : 'stay near the top'}. Weather costs more per incident, but with ${fmt(pts.find(c => c.cause === 'weather')?.n || 0)} incidents it adds up to far less.`;
 }
 
 export function where(s) {
   const lines = s.lines.filter(l => l.daily_riders > 20000).slice(0, 14), max = lines[0].rh;
   const perMax = Math.max(...lines.map(l => l.rh_per_1k_daily));
   $('#lineRows').innerHTML = `<div class="row" style="grid-template-columns:30px minmax(0,1fr) 62px 54px;font-size:11.5px;color:var(--ink-3)"><span></span><span>Rider-hours lost</span><span class="v" style="font-weight:600">per 1k riders</span><span>Incidents</span></div>` + lines.map(l => `<div class="row" style="grid-template-columns:30px minmax(0,1fr) 62px 54px">${bullet(l.route)}
-    <div class="bar"><i style="transform:scaleX(${l.rh / max})"></i><u>${short(l.rh)}</u></div>
-    <span class="v" style="font-weight:600;color:${l.rh_per_1k_daily / perMax > 0.75 ? 'var(--verm)' : 'var(--ink-2)'}">${fmt(l.rh_per_1k_daily)}</span>
+    <div class="bar"><i style="transform:scaleX(${l.rh / max});background:var(--heat-2)"></i><u>${short(l.rh)}</u></div>
+    <span class="v" style="font-weight:${l.rh_per_1k_daily / perMax > 0.75 ? 800 : 600};color:${l.rh_per_1k_daily / perMax > 0.75 ? 'var(--verm-t)' : 'var(--ink-2)'}">${fmt(l.rh_per_1k_daily)}</span>
     <span style="font-size:12px;color:var(--ink-3)">${fmt(l.n)}</span></div>`).join('');
   const H = s.heat, C = s.heat_count, max2 = Math.max(...H.flat());
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -101,11 +126,12 @@ export function where(s) {
 
 export function predict(v, cm) {
   const d = v.duration;
-  $('#mcards').innerHTML = `
-    <div><b>${pct(v.classifier.tfidf_word_char_lr.accuracy, 1)}</b><h3>Cause read correctly</h3><p>A text classifier trained on ${fmt(v.n_labeled)} alerts labelled by Claude agrees with Claude on held-out alerts ${pct(v.classifier.tfidf_word_char_lr.accuracy, 1)} of the time. Hand-written keyword rules manage ${pct(v.classifier.keyword_rules.accuracy, 0)}. Severity is read correctly ${pct(v.severity_accuracy, 0)} of the time.</p></div>
-    <div><b>${pct(v.locate.loc_accuracy, 0)}</b><h3>Location found</h3><p>The parser places the disruption at the same station Claude did in ${pct(v.locate.loc_accuracy, 0)} of labelled alerts, and reads the direction right in ${pct(v.locate.dir_accuracy, 0)}.</p></div>
-    <div><b>${Math.round(d.medae_model)} min</b><h3>Typical duration error</h3><p>Half of held-out disruptions land within ${Math.round(d.medae_model)} minutes of the prediction (median actual: ${Math.round(d.median_actual)} min). Trained on ${fmt(d.n_train)} disruptions, tested on ${fmt(d.n_test)} from ${esc(d.test_period)}.</p></div>`;
+  $('#pipe').innerHTML = `
+    <li><h3>Read the cause</h3><p>A text classifier, trained on ${fmt(v.n_labeled)} alerts that Claude labelled, names the cause and severity.</p><p class="acc">Agrees with Claude on <b>${pct(v.classifier.tfidf_word_char_lr.accuracy, 1)}</b> of held-out alerts (keyword rules: ${pct(v.classifier.keyword_rules.accuracy, 0)}); severity right ${pct(v.severity_accuracy, 0)} of the time.</p></li>
+    <li><h3>Find the place</h3><p>A parser matches station names to the schedule and reads the direction of travel.</p><p class="acc">Same station as Claude in <b>${pct(v.locate.loc_accuracy, 0)}</b> of labelled alerts; direction right in ${pct(v.locate.dir_accuracy, 0)}.</p></li>
+    <li><h3>Predict how long</h3><p>A gradient-boosted model estimates the duration from the first alert alone, trained on ${fmt(d.n_train)} disruptions.</p><p class="acc">Half of ${fmt(d.n_test)} later disruptions land within <b>${Math.round(d.medae_model)} min</b> (median error); the mean error is ${d.mae_model.toFixed(1)} min.</p></li>`;
   const rows = [['Same status, median', d.mae_baseline_status_median, 0], ['Same cause & severity, median (AI labels)', d.mae_baseline_cause_severity_median, 0], ['Ripple model', d.mae_model, 1]];
+  $('#cmpNote').textContent = `Most of the improvement over the status-only guess (${d.mae_baseline_status_median.toFixed(1)} min) comes from the AI cause and severity labels (${d.mae_baseline_cause_severity_median.toFixed(1)}). The model trims that to ${d.mae_model.toFixed(1)} and adds most on long disruptions: AUC ${d.auc_long45_model.toFixed(2)} for "over 45 minutes" against ${d.auc_long45_baseline.toFixed(2)}.`;
   const mx = Math.max(...rows.map(r => r[1]));
   $('#durCmp').innerHTML = rows.map(([n, val, me]) => `<div class="row${me ? ' me' : ''}"><span>${esc(n)}</span><div class="bar"><i style="transform:scaleX(${val / mx})"></i></div><span class="v">${val.toFixed(1)}</span></div>`).join('');
   const svg = $('#decile'), dec = d.deciles;
@@ -156,17 +182,18 @@ export function ridership(f) {
   observe(svg, w => { W = w; draw(w); });
   sel.addEventListener('change', () => { cur = sel.value; draw(W || svg.clientWidth); });
 
-  const ex = f.explained, parts = [['incident', 'Disruption alert', 'var(--verm)'], ['recurring_weekend', 'Likely planned closure', 'var(--ink-2)'], ['planned', 'Planned work alert', 'var(--ink-3)'], ['none', 'Unexplained', 'var(--rule)']];
-  $('#explain').innerHTML = parts.filter(([k]) => ex[k] > 0).map(([k, n, c]) => `<div style="flex:${ex[k]};background:${c};${k === 'none' ? 'color:var(--ink-2)' : ''}">${ex[k] > 0.08 ? pct(ex[k]) : ''}</div>`).join('');
+  const ex = f.explained, parts = [['none', 'No matching alert', 'var(--verm)'], ['incident', 'Disruption alert', 'var(--ink-2)'], ['recurring_weekend', 'Likely planned closure', 'var(--ink-3)'], ['planned', 'Planned work alert', 'var(--rule)']];
+  $('#explain').innerHTML = parts.filter(([k]) => ex[k] > 0).map(([k, n, c]) => `<div style="flex:${ex[k]};background:${c};${k === 'planned' ? 'color:var(--ink)' : k === 'none' ? 'color:#111418' : ''}">${ex[k] > 0.08 ? pct(ex[k]) : ''}</div>`).join('');
   $('#explainKey').innerHTML = parts.filter(([k]) => ex[k] > 0).map(([k, n, c]) => `<span style="--c:${c}">${esc(n)} ${pct(ex[k])}</span>`).join('') + `<span style="--c:transparent">of ${fmt(f.n_anomalies)} station-days</span>`;
-  const kindTag = { incident: ['Disruption', 'var(--verm)'], recurring_weekend: ['Likely planned', 'var(--ink-2)'], planned: ['Planned work', 'var(--ink-3)'], none: ['Unexplained', 'var(--ink-3)'] };
+  const kindTag = { none: ['No matching alert', 'var(--verm-t)'], incident: ['Disruption', 'var(--ink-2)'], recurring_weekend: ['Likely planned', 'var(--ink-3)'], planned: ['Planned work', 'var(--ink-3)'] };
   const seen = new Set();
   const rows = f.anomalies.filter(a => { const k = a.name + a.kind; if (a.kind === 'recurring_weekend' && seen.has(k)) return false; seen.add(k); return true; });
-  const pick = [...rows.filter(a => a.kind === 'incident').slice(0, 4), ...rows.filter(a => a.kind !== 'incident').slice(0, 3)].sort((a, b) => a.local - b.local);
+  const order = { none: 0, incident: 1, planned: 2, recurring_weekend: 3 };
+  const pick = [...rows.filter(a => a.kind === 'none').slice(0, 3), ...rows.filter(a => a.kind === 'incident').slice(0, 3), ...rows.filter(a => a.kind === 'recurring_weekend').slice(0, 1)].sort((a, b) => order[a.kind] - order[b.kind] || a.local - b.local);
   $('#anTable tbody').innerHTML = pick.map(a => {
     const [t, c] = kindTag[a.kind];
     return `<tr><td><b>${esc(a.name.split(' / ')[0])}</b><br><span class="note">${new Date(a.d + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</span></td>
-      <td class="r"><b>${signed(a.pct)}</b></td><td><span class="tag" style="background:${c}">${t}</span>${a.inc ? `<div class="note" style="margin-top:4px">${esc(a.inc.h)}</div>` : ''}</td></tr>`;
+      <td class="r"><b>${signed(a.pct)}</b></td><td><span class="tag" style="color:${c}">${t}</span>${a.inc ? `<div class="note" style="margin-top:4px">${esc(a.inc.h)}</div>` : ''}</td></tr>`;
   }).join('');
 }
 
@@ -187,16 +214,17 @@ export function trust(v, s) {
       if (lg(v10) >= Math.min(...xs) && lg(v10) <= Math.max(...xs)) o += `<text x="${x(lg(v10))}" y="${h - p.b + 16}" text-anchor="middle">${short(v10)}</text>`;
     }
     o += pts.map(q => `<circle cx="${x(lg(q[2])).toFixed(1)}" cy="${y(lg(q[3])).toFixed(1)}" r="2.6" fill="var(--verm)" opacity=".45"><title>${esc(q[0])} ${esc(q[1])}: Ripple ${short(q[2])} h, MTA excess ${short(q[3])} h</title></circle>`).join('');
+    const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length;
+    const r = xs.reduce((a, v, i) => a + (v - mx) * (ys[i] - my), 0) / Math.sqrt(xs.reduce((a, v) => a + (v - mx) ** 2, 0) * ys.reduce((a, v) => a + (v - my) ** 2, 0));
+    o += `<text x="${w - p.r}" y="${h - p.b - 30}" text-anchor="end" class="t-ink" style="font-size:13px;font-weight:700">Correlation ${r.toFixed(2)} across these ${fmt(pts.length)} line-months</text><text x="${w - p.r}" y="${h - p.b - 13}" text-anchor="end">Busier lines score higher on both, so this alone proves little.</text>`;
     o += `<text x="${(p.l + w - p.r) / 2}" y="${h - 4}" text-anchor="middle">Ripple incident rider-hours (log scale)</text><text transform="translate(12 ${(p.t + h - p.b) / 2}) rotate(-90)" text-anchor="middle">MTA excess journey hours (log)</text>`;
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('height', h); svg.innerHTML = o;
   });
   const c = v.calibration;
-  const items = [
-    [c.corr_two_way_2023.toFixed(2), 'Month-to-month correlation, line by line', `Per rider, with each line's average and each month's citywide swing removed: when Ripple sees an unusually bad month on a line, the MTA's fare-card measure tends to as well (${fmt(c.n_two_way_2023)} line-months, 2023–2026).`],
-    [`${c.r2_baseline.toFixed(3)} → ${c.r2_with_ripple.toFixed(3)}`, 'Variance in MTA excess time explained', 'Adding Ripple to a model of line size and ridership explains more of the MTA measure. The fitted slope suggests our delay assumptions, if anything, run low.'],
-    [`≈ 1/${Math.round(ratio)}`, 'Ripple total vs MTA total excess time', 'Intended. The MTA measure includes all extra time against the schedule: crowding, slow zones, dwell and planned work. Ripple counts only time traced to logged, unplanned disruptions.'],
-  ];
-  $('#trustRows').innerHTML = items.map(([b, h, p]) => `<div style="border-top:2px solid var(--ink);padding-top:10px"><b style="font-size:30px;font-weight:900;letter-spacing:-.03em">${esc(b)}</b><h3 style="margin:4px 0">${esc(h)}</h3><p class="note">${esc(p)}</p></div>`).join('');
+  $('#trustRows').innerHTML = `
+    <p><b>The stricter test.</b> Remove each line's usual level and each month's citywide swing, and the two still move together: when Ripple sees an unusually bad month on a line, the MTA's fare-card measure tends to as well. The correlation is ${c.corr_two_way_2023.toFixed(2)} over ${fmt(c.n_two_way_2023)} line-months since 2023. That is a real but moderate link, not a match.</p>
+    <p><b>It adds information.</b> A model of the MTA measure built from line size and ridership explains ${pct(c.r2_baseline, 1)} of it; adding Ripple raises that to ${pct(c.r2_with_ripple, 1)}. The fitted slope suggests the delay assumptions, if anything, run low.</p>
+    <p><b>It is smaller on purpose,</b> about one-${['', '', 'half', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'][Math.round(ratio)] || Math.round(ratio) + 'th'} of the MTA total. The MTA counts all extra time against the schedule, including crowding, slow zones and planned work. Ripple counts only time traced to logged, unplanned disruptions.</p>`;
   const cav = [
     ['Rider flows are estimates', "Who rides where comes from the MTA's modelled origin-destination estimates (October 2025), scaled to each day's actual ridership and routed on the published schedule by shortest path."],
     ['Delay per rider is assumed, then tested', 'Riders passing the trouble spot lose 2–15 minutes by severity, others on the line 30% of that. Halving or raising those constants by half moves the total but not the ranking: signals stay first in all seven scenarios.'],

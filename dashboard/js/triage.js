@@ -84,6 +84,11 @@ export function triageUI() {
     go.disabled = true; go.textContent = 'Sizing…';
     try {
       const r = await sizeAlert(text, when, useAI);
+      if (!r.routes.length) {
+        out.className = 'tout on';
+        out.innerHTML = `<p class="tmeta"><b>Couldn't read this as a service alert.</b> Ripple needs at least one subway line (for example "4 5 trains" or "A C") to size it. Paste the alert text, or try an example above.</p>`;
+        return;
+      }
       const dirTxt = r.dir === 0 ? 'northbound' : r.dir === 1 ? 'southbound' : 'both directions';
       out.className = 'tout on';
       out.innerHTML = `<div class="tgrid">
