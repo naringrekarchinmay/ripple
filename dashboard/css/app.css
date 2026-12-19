@@ -236,7 +236,7 @@ tr.sel td { background: var(--paper-2) }
 /* model + validation */
 .pipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .pipe li { position: relative; border-top: 2px solid var(--ink); padding: 16px clamp(18px, 3vw, 40px) 0 0 }
-.pipe li:not(:last-child)::after { content: ""; position: absolute; top: -8px; right: 8px; border: 7px solid transparent; border-left: 11px solid var(--ink); border-right: 0 }
+.pipe li:not(:last-child)::after { content: ""; position: absolute; top: -7px; right: 8px; width: 11px; height: 12px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%) }
 .pipe li + li { padding-left: 0 }
 .pipe h3 { margin-bottom: 6px }
 .pipe p { font: 400 16px/1.5 var(--serif); color: var(--ink-2) }
