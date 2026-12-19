@@ -176,7 +176,18 @@ def event_table():
     ev["info_notice"] = (nroutes >= 10) & ~ev.cause.isin(["weather"]) & ev.severity.isin(["minor", "moderate"])
     ev["unplanned"] = ~(ev.planned | ev.planned_status | (ev.cause == "planned_work") | ev.info_notice)
     ev["multi"] = ev.n_updates > 1
-    cap = np.where(ev.severity.isin(["major", "suspension"]), 24 * 60, 6 * 60)
+    # escalation: worst status the disruption reached across all its updates
+    rank = {"minor": 0, "moderate": 1, "major": 2, "suspension": 3}
+    def worst(row):
+        s = set(row.statuses)
+        lvl = rank.get(row.severity, 1)
+        if "suspended" in s and len(row.loc_routes.split()) <= 2 and row.loc_type in ("none", "area"):
+            lvl = max(lvl, 3)
+        if s & {"suspended", "part-suspended", "severe-delays"}:
+            lvl = max(lvl, 2)
+        return ["minor", "moderate", "major", "suspension"][lvl]
+    ev["severity_max"] = ev.apply(worst, axis=1)
+    cap = np.select([ev.severity_max == "suspension", ev.severity_max == "major"], [24 * 60, 12 * 60], 4 * 60)
     ev["dur_obs"] = np.where(ev.multi, np.minimum(ev.duration_min + TAIL_MIN, cap), np.nan)
     return ev
 
@@ -196,7 +207,7 @@ if __name__ == "__main__":
     for i, r in enumerate(u.itertuples()):
         routes = [x for x in r.loc_routes.split() if x]
         dirs = (0, 1) if r.dir in ("both", "unknown") else (int(r.dir),)
-        res.append(E.impact(routes, dirs, r.loc_type, r.stop1, r.stop2, r.start, r.dur_used, r.severity))
+        res.append(E.impact(routes, dirs, r.loc_type, r.stop1, r.stop2, r.start, r.dur_used, r.severity_max))
         if i % 20000 == 0:
             print(f"  {i}/{len(u)} {time.time()-t0:.0f}s", flush=True)
     import json

@@ -127,24 +127,56 @@ def trips(E, sll, n=3200, seed=11):
     dump("trips.json", out)
 
 
-def forecast_out(cxw, u):
+def forecast_out(cxw, u, E=None):
     fm = json.loads((PROC / "forecast_metrics.json").read_text())
     f = pd.read_parquet(PROC / "forecast_2026.parquet")
-    loc = u[u.stop1.notna()].copy()
     stations = pd.read_parquet(RAW / "stations.parquet")
     cx_of = dict(zip(stations.gtfs_stop_id, stations.complex_id.astype(str)))
-    loc["cx"] = loc.stop1.map(cx_of)
-    loc["date"] = loc.start.dt.normalize()
-    big = loc.sort_values("rider_hours", ascending=False).drop_duplicates(["cx", "date"]).set_index(["cx", "date"])
-    an = f[(f.pred > 4000) & (f.pct < -0.25)].copy()
-    an = an.sort_values("resid").head(400)
-    rows = []
+    # every 2026 event (planned and unplanned) -> complexes it touched
+    from impact import event_table
+    ev = event_table()
+    ev = ev[(ev.start >= "2025-12-28") & ev.stop1.notna()].copy()
+    rh = u.set_index("event_id").rider_hours
+    touch = {}
+    for r in ev.itertuples():
+        routes = [ALIAS.get(x, x) for x in r.loc_routes.split() if x]
+        ss = {r.stop1}
+        if r.stop2 and E is not None:
+            for rt in routes[:3]:
+                ss |= set(E.segment_stops(rt, 0, r.stop1, r.stop2))
+        kind = "planned" if not r.unplanned else "incident"
+        for s in ss:
+            c = cx_of.get(s)
+            if c:
+                touch.setdefault(c, []).append((r.start.normalize(), kind, r.cause, float(rh.get(r.event_id, 0)), r.first_header))
+    sysd = f.groupby("date")[["y", "pred"]].sum()
+    f["sys_pct"] = f.date.map((sysd.y - sysd.pred) / sysd.pred)
+    f["local"] = f.pct - f.sys_pct
+    an = f[(f.pred > 4000) & (f.local < -0.2)].copy()
+    an = an.assign(lost=-(an.local * an.pred)).sort_values("lost", ascending=False)
+    rows, counts = [], {"planned": 0, "incident": 0, "recurring_weekend": 0, "none": 0}
+    wk = an[an.date.dt.dayofweek >= 5]
+    rec = set()
+    for sid, g in wk.groupby("sid"):
+        ds = sorted(g.date)
+        for i, d0 in enumerate(ds):
+            if sum(1 for d in ds if pd.Timedelta(0) <= d - d0 <= pd.Timedelta(days=42)) >= 3:
+                rec |= {(sid, d) for d in ds if pd.Timedelta(0) <= d - d0 <= pd.Timedelta(days=42)}
     for r in an.itertuples():
-        inc = big.loc[(r.sid, r.date)] if (r.sid, r.date) in big.index else None
-        rows.append({"sid": r.sid, "name": cxw.loc[r.sid, "name"] if r.sid in cxw.index else r.sid, "d": f"{r.date:%Y-%m-%d}",
-                     "y": r0(r.y), "p": r0(r.pred), "pct": round(float(r.pct), 3),
-                     "inc": None if inc is None else {"cause": CAUSE_LABEL.get(inc.cause, inc.cause), "rh": r0(inc.rider_hours), "h": inc.first_header[:160]}})
-    matched = sum(1 for x in rows if x["inc"])
+        cands = [t for t in touch.get(r.sid, []) if pd.Timedelta(days=-2) <= (r.date - t[0]) <= pd.Timedelta(days=0)]
+        best = None
+        if cands:
+            planned = [c for c in cands if c[1] == "planned"]
+            best = max(cands, key=lambda c: c[3]) if not planned else planned[0]
+        kind = best[1] if best else ("recurring_weekend" if (r.sid, r.date) in rec else "none")
+        counts[kind] += 1
+        if len(rows) < 60:
+            rows.append({"sid": r.sid, "name": cxw.loc[r.sid, "name"] if r.sid in cxw.index else r.sid, "d": f"{r.date:%Y-%m-%d}",
+                         "y": r0(r.y), "p": r0(r.pred), "pct": round(float(r.pct), 3), "local": round(float(r.local), 3),
+                         "kind": kind, "inc": {"cause": "Likely planned closure", "h": "Recurring weekend shortfall at this station; planned work is not published in the alerts dataset."} if kind == "recurring_weekend" else None if not best else {"cause": "Planned work" if kind == "planned" else CAUSE_LABEL.get(best[2], best[2]),
+                                                                       "h": (best[4] or "")[:170]}})
+    tot = max(sum(counts.values()), 1)
+    explained = {k: round(v / tot, 3) for k, v in counts.items()}
     # station series (top 80 by volume): last 120 days actual vs expected
     vol = f.groupby("sid").y.sum().sort_values(ascending=False)
     last = f.date.max()
@@ -157,8 +189,7 @@ def forecast_out(cxw, u):
     profiles = {sid: {str(t): [round(float(x), 4) for x in g.sort_values("transit_timestamp").share] for t, g in gg.groupby("t")}
                 for sid, gg in prof[prof.sid.isin(vol.index[:80])].groupby("sid")}
     dump("forecast.json", {"metrics": {k: v for k, v in fm.items() if not isinstance(v, list)}, "system": fm["system_daily_2026"],
-                           "holdout": fm["holdout_daily"], "anomalies": rows[:60], "anomaly_match_rate": round(matched / max(len(rows), 1), 3),
-                           "n_anomalies": len(rows), "series": ser, "profiles": profiles})
+                           "holdout": fm["holdout_daily"], "anomalies": rows, "explained": explained, "n_anomalies": tot, "series": ser, "profiles": profiles})
 
 
 def validation(u, K):
@@ -182,7 +213,7 @@ def main():
     incidents(E, u, sname, sll, cx_of, cxw)
     triage_tables(E, u, K)
     trips(E, sll)
-    forecast_out(cxw, u)
+    forecast_out(cxw, u, E)
     validation(u, K)
 
 

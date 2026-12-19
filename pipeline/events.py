@@ -19,6 +19,9 @@ def build():
     a = a.sort_values(["event_id", "update_number", "date"])
     a["labels"] = a["status_label"].fillna("").str.split(r"\s*\|\s*")
     a["routes"] = a["affected"].fillna("").str.split(r"\s*\|\s*")
+    RESUME = r"resumed|regular service|good service|restored|running normally|now running|back to normal"
+    a["is_resume"] = (a.update_number > 0) & a["header"].fillna("").str.lower().str.contains(RESUME)
+    first_resume = a[a.is_resume].groupby("event_id")["date"].min()
     g = a.groupby("event_id", sort=False)
     ev = pd.DataFrame({
         "start": g["date"].min(),
@@ -32,7 +35,9 @@ def build():
         "routes": g["routes"].agg(lambda s: sorted({x for l in s for x in l if x})),
         "first_routes": g["routes"].first(),
     }).reset_index()
-    ev["duration_min"] = (ev["last_update"] - ev["start"]).dt.total_seconds() / 60
+    ev["resume"] = ev.event_id.map(first_resume)
+    end = ev["resume"].where(ev["resume"].notna(), ev["last_update"])
+    ev["duration_min"] = (end - ev["start"]).dt.total_seconds() / 60
     first = ev["first_status"].fillna("").str.split(r"\s*\|\s*")
     ev["planned_status"] = first.map(lambda l: all(x in PLANNED for x in l if x) and any(l))
     ev["text"] = (ev["first_header"].fillna("") + " " + ev["first_description"].fillna("").str.slice(0, 300)).str.strip()
