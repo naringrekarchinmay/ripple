@@ -10,6 +10,6 @@ If the session stopped because the 5-hour token limit ran out: **after 4:30–4:
 
 ## Left to do (in order)
 1. ~~Apply the design review's fixes~~ — done and committed; artifact updated (version 1797657770-52dd).
-2. Verdict pass from the reviewer on those fixes (recaptures in `.impeccable/review/r2-*.jpg`). Apply anything it scores partial/unresolved, then update the artifact again.
-3. Write DESIGN.md (impeccable documenter) from the finished build.
+2. ~~Verdict pass and round-2 fixes~~ — done; artifact updated (version 1797672162-b51d).
+3. Write DESIGN.md (impeccable documenter) from the finished build — in progress; if missing, re-run the documenter.
 4. Final check, then send the link and summary.
