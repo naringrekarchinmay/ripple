@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "dashboard/index.html"
+        ],
+        "createdAt": "2026-12-19T05:17:04.460Z",
+        "reason": "agent-decided: only hits are section.band, which has clamp(56px,8vw,104px) padding; the detector reads the full-width border-bottom divider between bands as a container edge"
+      }
+    ]
+  }
+}
