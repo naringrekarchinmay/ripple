@@ -127,6 +127,8 @@ button, input, textarea, select { font: inherit; color: inherit }
 .callout span { color: var(--ink-2) }
 .callout::before { content: ""; position: absolute; left: -10px; top: 50%; width: 8px; height: 1px; background: var(--ink); transform-origin: left; transform: rotate(calc(atan2(var(--dy, 0px), 8px))) scaleX(calc(1 + abs(var(--dy, 0px)) / 8px)) }
 .callout, .boro { text-shadow: 0 0 2px var(--land), 0 0 4px var(--land), 0 0 7px var(--land) }
+.callout b, .callout span { display: block; width: max-content; background: color-mix(in srgb, var(--land) 90%, transparent); padding: 1px 5px; border-radius: 3px }
+.callout span { margin-top: 1px }
 .boro { position: absolute; z-index: 1; pointer-events: none; font-size: 11px; letter-spacing: .02em; color: var(--ink-3); font-weight: 600; transform: translate(-50%, -50%) }
 .loading { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; color: var(--ink-3); font-size: 14px }
 
@@ -178,7 +180,8 @@ section.band.alt { background: var(--paper-2) }
 .heat { display: grid; grid-template-columns: 34px repeat(24, minmax(0, 1fr)); gap: 2px; font-size: 11px; color: var(--ink-3) }
 .heat div { aspect-ratio: 1 / 1.15; border-radius: 2px }
 .heat .hl { display: flex; align-items: center; aspect-ratio: auto }
-.heat .pk { outline: 1.5px solid var(--ink); outline-offset: -1px }
+.heat { position: relative }
+.pkbox { position: absolute; border: 2px solid var(--ink); border-radius: 3px; pointer-events: none }
 .hnote { font-size: 13px; color: var(--ink-2); margin-top: 8px }
 .heat .hx { aspect-ratio: auto; text-align: center }
 
@@ -299,10 +302,7 @@ footer h3 { color: var(--paper) }
   #heroMap { position: relative; inset: auto; height: 62vh; min-height: 420px; order: 2 }
   .hero-copy { width: 100%; order: 1; background: var(--water) }
   .scrub { position: relative; right: auto; top: auto; bottom: auto; margin: 10px var(--pad) 18px; width: auto; order: 4 }
-  .legend { position: relative; top: auto; right: auto; order: 3; margin: 0 var(--pad); max-width: none; display: flex; gap: 10px; align-items: center; font-size: 12px }
-  .legend > div:first-child { flex: none }
-  .legend .ramp { flex: 1; margin: 0 }
-  .legend .ends { display: none }
+  .legend { position: relative; top: auto; right: auto; order: 3; margin: 0 var(--pad); max-width: none; display: block; font-size: 12px }
   .callout { display: none }
   .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .tgrid div:nth-child(3) { padding-left: 0; border-left: 0 }

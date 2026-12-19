@@ -81,6 +81,13 @@ export function where(s) {
   });
   const hm = $('#heat'); hm.innerHTML = out;
   let am = 0; const tot = H.flat().reduce((a, b) => a + b, 0); for (let d = 0; d < 5; d++) for (let h = 7; h < 10; h++) am += H[d][h];
+  const box = document.createElement('div'); box.className = 'pkbox'; hm.appendChild(box);
+  const placeBox = () => {
+    const cells = hm.querySelectorAll('.pk'); if (!cells.length) return;
+    const r0 = hm.getBoundingClientRect(), a = cells[0].getBoundingClientRect(), z = cells[cells.length - 1].getBoundingClientRect();
+    Object.assign(box.style, { left: (a.left - r0.left - 3) + 'px', top: (a.top - r0.top - 3) + 'px', width: (z.right - a.left + 6) + 'px', height: (z.bottom - a.top + 6) + 'px' });
+  };
+  new ResizeObserver(placeBox).observe(hm); placeBox();
   hm.insertAdjacentHTML('afterend', `<p class="hnote"><b>Outlined: weekdays 7–10 am.</b> 9% of the week's hours, ${pct(am / tot)} of the rider-hours lost.</p>`);
   hm.addEventListener('mousemove', e => {
     const c = e.target.closest('[data-h]'); if (!c) return tip(null);

@@ -15,6 +15,8 @@ export async function heroMap(opts) {
   let colors = palette();
   let hour = 8, playing = false, t0 = 0, tDay = hour * 3600 + 1800, last = 0, visible = true;
   const segMax = Math.max(...segments.map(s => Math.max(...s.h)));
+  // short or terminal stubs get a thinner stroke so they don't read as blocks
+  for (const s of segments) { const [a, b] = s.p; const L = Math.hypot((a[0] - b[0]) * 0.76, a[1] - b[1]); s.k = Math.max(0.35, Math.min(1, L / 0.009)); }
   const hot = summary.stations.filter(s => s.lon).slice(0, 5);
   const callouts = hot.slice(0, 3).map((s, i) => {
     const d = document.createElement('div');
@@ -73,7 +75,7 @@ export async function heroMap(opts) {
     return [
       new D.GeoJsonLayer({ id: 'land', data: basemap, filled: true, stroked: true, getFillColor: colors.land, getLineColor: colors.coast, lineWidthMinPixels: 1 }),
       new D.PathLayer({ id: 'heat', data: segments, pickable: true, getPath: s => s.p, widthUnits: 'pixels', capRounded: false, jointRounded: true,
-        getWidth: s => { const r = val(s) / segMax; return r < 0.004 ? 0 : Math.min(18, 1 + 22 * r ** 0.75); },
+        getWidth: s => { const r = val(s) / segMax; return r < 0.004 ? 0 : Math.min(18 * s.k, 1 + 22 * s.k * r ** 0.75); },
         getColor: s => { const r = Math.min(1, (val(s) / segMax) ** 0.5 * 1.2); return [...heat(r), colors.dark ? Math.round(110 + 130 * r) : 205]; },
         updateTriggers: { getWidth: [h0, Math.round(f * 20)], getColor: [h0, Math.round(f * 20), colors.dark] } }),
       new D.PathLayer({ id: 'routes', data: routes, getPath: r => r.path, getColor: r => [...rgb(r.color), colors.dark ? 200 : 230], widthUnits: 'pixels', getWidth: 1.6, jointRounded: true }),
