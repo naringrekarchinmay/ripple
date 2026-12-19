@@ -203,7 +203,10 @@ def validation(u, K):
     conf = pd.read_csv(PROC / "cause_confusion.csv", index_col=0)
     off = [(a, b, int(conf.loc[a, b])) for a in conf.index for b in conf.columns if a != b and conf.loc[a, b] >= 8]
     off.sort(key=lambda x: -x[2])
-    dump("validation.json", {"calibration": cal, "points": pts, "classifier": cm["cv"], "n_labeled": cm["n_labeled"],
+    from score_locate import run as score_locate
+    cur = u[u.year == u.year.max()]
+    imputed = float(cur[~cur.multi].rider_hours.sum() / cur.rider_hours.sum())
+    dump("validation.json", {"locate": score_locate(), "imputed_share": round(imputed, 3), "calibration": cal, "points": pts, "classifier": cm["cv"], "n_labeled": cm["n_labeled"],
                              "severity_accuracy": cm["severity_accuracy"], "planned_accuracy": cm["planned_accuracy"],
                              "confusions": off[:6], "duration": dm})
 

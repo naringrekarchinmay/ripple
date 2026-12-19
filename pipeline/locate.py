@@ -128,10 +128,13 @@ def candidates_text(header):
     if c:
         g = _patterns(c.group(1))
         if g:
+            if g[0] == "between" and g[2]:
+                g = (g[0], g[1], re.split(r"\s+and\s+", g[2])[-1])
             out.append(g)
     for p, t in ((P_BETWEEN, "between"), (P_AT, "at")):
         for m in p.finditer(h):
-            out.append((t, m.group(1), m.group(2) if t == "between" else ""))
+            b = m.group(2) if t == "between" else ""
+            out.append((t, m.group(1), re.split(r"\s+and\s+", b)[-1] if b else ""))
     m = P_FROM.search(h)
     if m:
         out.append(("segment", m.group(1), m.group(2)))

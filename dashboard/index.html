@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple — what subway disruptions cost riders</title>
+<meta name="claude:search" content="An interactive investigation of New York City subway disruptions measured in rider-hours lost, built from public transit open data. Visitors explore a city map of where delays cost riders the most, compare causes by incidents and by riders, replay individual disruptions, size a new service alert with machine-learning models, and read an AI-written brief. It looks like a newspaper data graphic: white paper, a precise city map and vermilion heat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div id="heroMap" aria-label="Map of New York City subway segments shaded by rider-hours lost to disruptions in 2026"><div class="loading" id="mapLoading">Drawing the network…</div></div>
+  <div class="hero-copy">
+    <div class="mast">
+      <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="var(--verm)"/><circle cx="12" cy="12" r="7" fill="none" stroke="var(--verm)" stroke-width="1.6" opacity=".6"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="var(--verm)" stroke-width="1.2" opacity=".3"/></svg>Ripple</span>
+      <span class="by">Independent analysis of MTA open data</span>
+    </div>
+    <h1>Signal failures are <em data-k="sig_n">13%</em> of subway disruptions but <em data-k="sig_rh">31%</em> of the time riders lose.</h1>
+    <p class="lede">Ripple routes every rider through the network and prices each of this year's <span data-k="n_ytd">18,317</span> unplanned disruptions in rider-hours — so the same failure at 8 am and at 2 am stop looking alike.</p>
+    <div class="figs">
+      <div class="fig"><b data-k="rh_ytd">7.0M</b><span>rider-hours lost, est., Jan 1 – <span data-k="through">Nov 29</span> · <i data-k="rh_chg">+11%</i> vs 2025</span></div>
+      <div class="fig"><b data-k="top10">57%</b><span>of those hours come from the worst 10% of disruptions</span></div>
+      <div class="fig"><b data-k="riders">156M</b><span>rider trips were on a line while it was disrupted</span></div>
+    </div>
+    <form class="triage" id="triage" autocomplete="off">
+      <label for="alertText">Size a new disruption from its first alert</label>
+      <textarea id="alertText" name="alertText" rows="2" placeholder="Paste a service alert, e.g. Uptown 4 5 trains are delayed while we address a signal problem at 14 St-Union Sq."></textarea>
+      <div class="trow">
+        <button type="button" class="chip" data-ex="0">Signal, rush hour</button>
+        <button type="button" class="chip" data-ex="1">Sick rider, evening</button>
+        <button type="button" class="chip" data-ex="2">Suspension</button>
+        <button type="submit" class="go" id="goBtn">Size it</button>
+      </div>
+      <div class="tout" id="tout" aria-live="polite"></div>
+    </form>
+  </div>
+  <div class="legend" id="legend">
+    <div><b>Rider-hours lost by segment</b>, 2026, at the selected hour</div>
+    <div class="ramp"></div>
+    <div class="ends"><span>fewer</span><span>more</span></div>
+  </div>
+  <div class="scrub" id="scrub">
+    <button class="play" id="playBtn" type="button" aria-label="Play the day"><svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button>
+    <div class="lab"><span>Weekday rider flow and disruption cost by hour</span><b id="hourLab">8 am</b></div>
+    <input type="range" id="hour" min="0" max="23" step="1" value="8" aria-label="Hour of day">
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <div class="in">
+    <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="var(--verm)"/><circle cx="12" cy="12" r="7" fill="none" stroke="var(--verm)" stroke-width="1.6" opacity=".6"/></svg>Ripple</span>
+    <a href="#causes">Causes</a>
+    <a href="#where">Where &amp; when</a>
+    <a href="#replay">Replay</a>
+    <a href="#predict">Prediction</a>
+    <a href="#ridership">Ridership</a>
+    <a href="#trust">Method</a>
+    <a href="#brief">Brief</a>
+    <a href="#ask">Ask Ripple</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="causes">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Count riders, not incidents, and the priority list reorders.</h2>
+      <p class="lede">Train mechanical problems are the most common disruption. Signal and switch failures are rarer, but they strike trunk lines at rush hour and last three times as long, so each one costs riders far more.</p>
+    </div>
+    <div class="grid3">
+      <div class="panel reveal">
+        <h3>Share of incidents vs share of rider-hours lost, 2026</h3>
+        <p class="note">Each line is a cause. Label size on the right is proportional to rider-hours.</p>
+        <div class="slope-wrap"><svg class="chart" id="slope" role="img" aria-label="Slope chart comparing each cause's share of incidents with its share of rider-hours"></svg></div>
+      </div>
+      <div class="panel reveal">
+        <div class="bill"><span data-k="sig_x">4.8×</span><small>rider-hours per signal failure compared with a train mechanical problem</small></div>
+        <div class="rows" id="perIncident" style="margin-top:28px"></div>
+        <p class="note" style="margin-top:10px">Average rider-hours lost per incident, 2026.</p>
+        <h3 style="margin-top:28px">The ranking holds under every assumption we tested</h3>
+        <p class="note">Signals' share of rider-hours when the delay model's constants are changed.</p>
+        <div class="sens" id="sens"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="where">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>The cost piles up on a few corridors at the morning peak.</h2>
+      <p class="lede">The Queens Boulevard and Lexington Avenue trunks carry the most riders, so their failures spread furthest. Weekday mornings from 7 to 10 hold <span data-k="am_share">20%</span> of all rider-hours lost in just 9% of the week's hours.</p>
+    </div>
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3>Rider-hours lost by line, 2026</h3>
+        <p class="note">Bar: total rider-hours. Right: hours per 1,000 daily riders on the line, a fairer view of reliability.</p>
+        <div class="rows" id="lineRows"></div>
+      </div>
+      <div class="panel reveal">
+        <h3>When the hours are lost</h3>
+        <p class="note">Rider-hours lost by the hour the disruption began, 2026.</p>
+        <div class="heat" id="heat" role="img" aria-label="Heatmap of rider-hours lost by weekday and hour"></div>
+        <h3 style="margin-top:36px">Stations where costly disruptions start</h3>
+        <p class="note">Rider-hours from disruptions located at each station complex, 2026.</p>
+        <table id="stTable"><thead><tr><th>Station</th><th>Main cause</th><th class="r">Incidents</th><th class="r">Rider-hours</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="replay">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Watch one disruption spread through the network.</h2>
+      <p class="lede">Pick one of 2026's costliest disruptions. Ripple lights the line, traces the trips that ran through the trouble, and plays the official alerts in order.</p>
+    </div>
+    <div class="replay reveal">
+      <div class="ilist" id="ilist" role="listbox" aria-label="Disruptions to replay"></div>
+      <div class="rstage">
+        <div id="replayMap"></div>
+        <div class="rinfo" id="rinfo"></div>
+        <div class="tl">
+          <div class="tl-top">
+            <button class="play" id="rPlay" type="button" aria-label="Play the disruption"><svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button>
+            <span class="tl-clock" id="rClock">0:00</span>
+            <div class="tl-track" id="rTrack"><div class="base"></div><div class="fill" id="rFill"></div></div>
+          </div>
+          <div class="tl-msg" id="rMsg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="predict">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Size a disruption the moment its first alert goes out.</h2>
+      <p class="lede">Three models run in sequence on the alert's text: a classifier reads the cause and severity, a parser finds the station and direction, and a gradient-boosted model predicts how long it will last. Ripple then counts the riders on that part of the network at that hour.</p>
+    </div>
+    <div class="mcards reveal" id="mcards"></div>
+    <div class="grid2" style="margin-top:48px">
+      <div class="panel reveal">
+        <h3>Predicted vs actual duration, held-out disruptions</h3>
+        <p class="note" id="durNote">Trained on disruptions before July 2025, tested on later ones. Each point is a tenth of the test set.</p>
+        <svg class="chart" id="decile" role="img" aria-label="Predicted versus actual median duration by decile"></svg>
+      </div>
+      <div class="panel reveal">
+        <h3>Where the accuracy comes from</h3>
+        <p class="note">Average error in minutes on the test period. Lower is better.</p>
+        <div class="cmp" id="durCmp"></div>
+        <p class="note" style="margin-top:14px">Most of the gain comes from structuring the alert text with AI. Knowing the cause and severity cuts error more than the model itself does on top of them. The model adds most for spotting long disruptions: AUC <span data-k="auc">0.80</span> for "over 45 minutes" against <span data-k="auc_b">0.77</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ridership">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Expected ridership, station by station, shows what the alerts miss.</h2>
+      <p class="lede">A model trained on 2023–2025 sets an expected number of entries for every station every day of 2026, from day of week, season, holidays, weather and recent weeks. When a station falls well short of expected and the rest of the city doesn't, Ripple looks for the reason.</p>
+    </div>
+    <div class="grid3">
+      <div class="panel reveal">
+        <h3>Daily subway entries, actual vs expected</h3>
+        <p class="note">Last 120 days, systemwide or for one station.</p>
+        <select id="stSel" aria-label="Station"></select>
+        <svg class="chart" id="fcChart" role="img" aria-label="Actual and expected daily entries" style="margin-top:12px"></svg>
+        <div class="keyrow" style="margin-top:8px"><span style="--c:var(--ink)">Actual</span><span style="--c:var(--verm)">Expected</span></div>
+      </div>
+      <div class="panel reveal">
+        <div class="bill"><span data-k="wape">7.3%</span><small>average daily error per station, against <span data-k="wape_b">11.9%</span> for "same day last week"</small></div>
+        <h3 style="margin-top:28px">Station shortfalls, and what explains them</h3>
+        <p class="note">Station-days at least 20% below expected beyond the citywide swing, 2026.</p>
+        <div class="explain" id="explain"></div>
+        <div class="keyrow" id="explainKey"></div>
+        <table id="anTable" style="margin-top:14px"><thead><tr><th>Station · day</th><th class="r">vs expected</th><th>Explained by</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="trust">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Checked against the MTA's own measure of lost time.</h2>
+      <p class="lede">The MTA publishes how much extra time riders spend on each line each month, measured from fare-card data. Ripple's incident-by-incident estimate rises and falls with it, though it is smaller by design: it counts only time lost to logged, unplanned disruptions.</p>
+    </div>
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3>Ripple estimate vs MTA excess journey time, by line and month</h3>
+        <p class="note">2024–2026. Each dot is one line in one month.</p>
+        <svg class="chart" id="scatter" role="img" aria-label="Scatter plot of Ripple estimates against MTA excess journey time"></svg>
+      </div>
+      <div class="panel reveal">
+        <div class="rows" id="trustRows" style="gap:14px"></div>
+      </div>
+    </div>
+    <div class="caveats reveal" id="caveats"></div>
+  </div>
+</section>
+
+<section class="band" id="brief">
+  <div class="wrap grid2">
+    <div class="reveal">
+      <h2>The brief</h2>
+      <p class="note" style="margin:10px 0 24px" id="briefMeta">Drafted by Claude from the figures on this page.</p>
+      <div class="brief" id="briefText"></div>
+      <div class="trow"><button class="chip" type="button" id="regen" hidden>Redraft with live AI</button></div>
+    </div>
+    <div class="reveal" id="ask">
+      <h2>Ask Ripple</h2>
+      <p class="note" style="margin:10px 0 24px" id="askMeta">Questions are answered from this page's data: every 2026 disruption, the rankings and the models.</p>
+      <div class="ask">
+        <div class="log" id="log"></div>
+        <div class="qs" id="qs"></div>
+        <form id="askForm"><input id="askIn" name="askIn" placeholder="e.g. Which lines lost the most rider-hours to police activity?" aria-label="Question"><button class="go" type="submit">Ask</button></form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>About Ripple</h3>
+      <p style="margin-top:8px">An independent analysis built entirely on public MTA open data from data.ny.gov and the published subway schedule. It is not an MTA product and does not represent the MTA. Rider-hours are model estimates; see the method section for assumptions and limits.</p>
+      <p style="margin-top:12px" id="asof"></p>
+    </div>
+    <div>
+      <h3>Sources</h3>
+      <ul id="sources"></ul>
+    </div>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="https://unpkg.com/deck.gl@9.4.2/dist.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
