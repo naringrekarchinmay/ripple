@@ -18,14 +18,17 @@ function filter(rows, a = {}) {
     && (!a.station_contains || (r.where || '').toLowerCase().includes(String(a.station_contains).toLowerCase()))
     && (!a.month || r.start.startsWith(a.month)) && (!a.min_rider_hours || r.rh >= a.min_rider_hours)
     && (a.hour_from === undefined || +r.start.slice(11, 13) >= a.hour_from) && (a.hour_to === undefined || +r.start.slice(11, 13) <= a.hour_to)
-    && (a.weekday === undefined || ((new Date(r.start.replace(' ', 'T')).getDay() + 6) % 7) === a.weekday));
+    && (a.weekday === undefined || ((new Date(r.start.replace(' ', 'T')).getDay() + 6) % 7) === a.weekday)
+    && (!a.weekdays_only || ((new Date(r.start.replace(' ', 'T')).getDay() + 6) % 7) < 5));
 }
 
 const CAUSES = Object.keys(CAUSE_LABEL);
+// Claude's answer as text, with only **bold** and "- " bullets turned into markup.
+const md = t => esc(t).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').replace(/^#+\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ');
 const FILTER_SCHEMA = {
   cause: { type: 'string', enum: CAUSES }, route: { type: 'string', description: 'Route letter or number, e.g. A, 4, GS' },
   station_contains: { type: 'string' }, month: { type: 'string', description: 'YYYY-MM' }, min_rider_hours: { type: 'number' },
-  hour_from: { type: 'integer' }, hour_to: { type: 'integer' }, weekday: { type: 'integer', description: '0=Mon … 6=Sun' }
+  hour_from: { type: 'integer' }, hour_to: { type: 'integer' }, weekday: { type: 'integer', description: '0=Mon … 6=Sun' }, weekdays_only: { type: 'boolean', description: 'Monday to Friday only' }
 };
 
 function tools() {
@@ -48,7 +51,7 @@ function tools() {
     { name: 'size_alert', description: 'Run Ripple\'s models on the text of a service alert: predicted duration, riders exposed, rider-hours, percentile.', inputSchema: { type: 'object', properties: { text: { type: 'string' } }, required: ['text'] },
       execute: async a => { const r = await sizeAlert(a.text, NY(), false); return { ...r, riders: Math.round(r.riders), rh: Math.round(r.rh), minutes: Math.round(r.minutes) }; } },
     { name: 'get_method', description: 'How Ripple works, its validation figures and limitations.', inputSchema: { type: 'object', properties: {} },
-      execute: async () => { const v = await load('validation.json'); return { calibration: v.calibration, classifier: v.classifier, locate: v.locate, duration: { mae_model: v.duration.mae_model, mae_baseline_cause_severity_median: v.duration.mae_baseline_cause_severity_median, auc: v.duration.auc_long45_model }, assumptions: 'Delay per rider through the incident: 2/5/10/15 min by severity; others on line 30%; unlocated alerts 50%. Flows from MTA O-D estimates Oct 2025 scaled to daily ridership; shortest-path routing on GTFS. Planned work, SIR, system-wide notices excluded.' }; } },
+      execute: async () => { const v = await load('validation.json'); return { calibration: { headline_correlation: v.calibration.corr_two_way_2023, headline_note: 'Line and month fixed effects, 2023+, vs MTA excess journey time; quote this one.', n: v.calibration.n_two_way_2023 }, classifier: v.classifier, locate: v.locate, duration: { mae_model: v.duration.mae_model, mae_baseline_cause_severity_median: v.duration.mae_baseline_cause_severity_median, auc: v.duration.auc_long45_model }, assumptions: 'Delay per rider through the incident: 2/5/10/15 min by severity; others on line 30%; unlocated alerts 50%. Flows from MTA O-D estimates Oct 2025 scaled to daily ridership; shortest-path routing on GTFS. Planned work, SIR, system-wide notices excluded.' }; } },
   ];
 }
 
@@ -67,7 +70,7 @@ const SUGGEST = [
   }],
   ['How accurate are the models?', async () => {
     const m = await tools()[4].execute();
-    return `The cause classifier agrees with Claude's labels on ${pct(m.classifier.tfidf_word_char_lr.accuracy, 1)} of held-out alerts (keyword rules: ${pct(m.classifier.keyword_rules.accuracy)}). The parser finds the same station ${pct(m.locate.loc_accuracy)} of the time. The duration model's average error is ${m.duration.mae_model.toFixed(1)} min against ${m.duration.mae_baseline_cause_severity_median.toFixed(1)} for the best simple baseline. Month to month, Ripple's estimates correlate ${m.calibration.corr_within_line_per_rider.toFixed(2)} with the MTA's own excess journey time on each line.`;
+    return `The cause classifier agrees with Claude's labels on ${pct(m.classifier.tfidf_word_char_lr.accuracy, 1)} of held-out alerts (keyword rules: ${pct(m.classifier.keyword_rules.accuracy)}). The parser finds the same station ${pct(m.locate.loc_accuracy)} of the time. The duration model's average error is ${m.duration.mae_model.toFixed(1)} min against ${m.duration.mae_baseline_cause_severity_median.toFixed(1)} for the best simple baseline. With each line's usual level and each month's citywide swing removed (2023–2026), Ripple's estimates still correlate ${m.calibration.corr_two_way_2023.toFixed(2)} with the MTA's own excess journey time.`;
   }],
 ];
 
@@ -93,14 +96,14 @@ export function askUI() {
     const a = add('a', '<span class="tools">Thinking…</span>');
     const s = await getSample(1500);
     if (!s) { a.textContent = 'Live AI isn\'t available in this view, so only the suggested questions can be answered here.'; return; }
-    history.push({ role: 'user', content: history.length ? q : `You are Ripple, an analyst of New York City subway disruptions for a transit executive. Answer only from the tools; say "est." for rider-hours (they are model estimates); be concise (under 120 words), lead with the answer, use exact figures from tool results, and say plainly when the data cannot answer. Data covers unplanned disruptions Jan 1 – Nov 29, 2026, from MTA open data. Question: ${q}` });
+    history.push({ role: 'user', content: history.length ? q : `You are Ripple, an analyst of New York City subway disruptions for a transit executive. Answer only from the tools; say "est." for rider-hours (they are model estimates); be concise (under 120 words), lead with the answer, write plain text (you may use **bold** and lines starting "- "; no headings or tables), use exact figures from tool results, and say plainly when the data cannot answer. Data covers unplanned disruptions Jan 1 – Nov 29, 2026, from MTA open data. Question: ${q}` });
     ctl?.abort(); ctl = new AbortController();
     const used = [];
     const wrapped = tools().map(t => ({ ...t, execute: async (args) => { used.push(t.name); a.querySelector('.tools') && (a.querySelector('.tools').textContent = `Looking up: ${used.join(', ')}`); return t.execute(args || {}); } }));
     try {
       const r = await s(history, { tools: wrapped, signal: ctl.signal, modelTier: 'default',
-        onText: ({ text }) => { a.innerHTML = (used.length ? `<div class="tools">Used ${esc(used.join(', '))}</div>` : '') + esc(text); log.scrollTop = log.scrollHeight; } });
-      a.innerHTML = (used.length ? `<div class="tools">Used ${esc(used.join(', '))}</div>` : '') + esc(r.text);
+        onText: ({ text }) => { a.innerHTML = (used.length ? `<div class="tools">Used ${esc(used.join(', '))}</div>` : '') + md(text); log.scrollTop = log.scrollHeight; } });
+      a.innerHTML = (used.length ? `<div class="tools">Used ${esc(used.join(', '))}</div>` : '') + md(r.text);
       history.push({ role: 'assistant', content: r.text });
     } catch (e) {
       history.pop();

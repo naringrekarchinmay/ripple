@@ -50,15 +50,32 @@ async function brief() {
     btn.disabled = true; btn.textContent = 'Redrafting…';
     try {
       const [sum, inc] = await Promise.all([load('summary.json'), load('incidents.json')]);
-      const facts = { kpi: sum.kpi, causes: sum.causes.slice(0, 8), lines: sum.lines.slice(0, 8), stations: sum.stations.slice(0, 8).map(x => ({ name: x.name, rh: x.rh, top_cause: x.top_cause })),
-        worst: inc.slice(0, 6).map(x => ({ start: x.start, routes: x.routes, where: x.where, cause: x.cause_label, rh: x.rh, dur: x.dur })) };
-      const r = await s(`Write a briefing for a transit vice president about subway disruptions in 2026, from these figures only (rider-hours are model estimates; say "est."). Four short sections with plain headings: What changed, Where to act, Worst incidents, What to watch. Under 260 words, no hype, exact numbers. Plain text, headings on their own lines.\n${JSON.stringify(facts)}`, { modelTier: 'default', cache: false });
+      const k = sum.kpi, r2 = v => +v.toPrecision(2), pc = v => Math.round(v * 1000) / 10;
+      // Named, pre-rounded facts: bare field names like top10_share were misread as "the ten worst incidents".
+      const facts = {
+        period: `Jan 1 – ${k.through_date}, compared with the same period of 2025`,
+        rider_hours_lost_est: { this_year: r2(k.rh_ytd), last_year: r2(k.rh_prev_ytd), change_pct: pc(k.rh_ytd / k.rh_prev_ytd - 1) },
+        unplanned_disruptions: { this_year: k.n_ytd, last_year: k.n_prev_ytd, change_pct: pc(k.n_ytd / k.n_prev_ytd - 1) },
+        share_of_rider_hours_from_worst_10_percent_of_disruptions_pct: pc(k.top10_share),
+        share_of_rider_hours_from_worst_1_percent_of_disruptions_pct: pc(k.top1_share),
+        causes: sum.causes.slice(0, 6).map(c => ({ cause: c.label, pct_of_disruptions: pc(c.share_n), pct_of_rider_hours: pc(c.share_rh), rider_hours_per_disruption: Math.round(c.rh_per), typical_minutes: Math.round(c.dur) })),
+        lines_by_rider_hours: sum.lines.slice(0, 5).map(l => ({ line: l.route, rider_hours_est: r2(l.rh), per_1000_daily_riders: Math.round(l.rh_per_1k_daily) })),
+        costliest_stations: sum.stations.slice(0, 4).map(x => ({ station: x.name, rider_hours_est: r2(x.rh), main_cause: x.top_cause })),
+        worst_disruptions: inc.slice(0, 3).map(x => ({ date: x.start.slice(0, 10), lines: x.routes.join(' '), where: x.where, cause: x.cause_label, rider_hours_est: r2(x.rh), hours: Math.round(x.dur / 6) / 10 })),
+      };
+      const r = await s(`Write a briefing for a transit vice president about unplanned subway disruptions in 2026, using only these figures. Rider-hours are model estimates: say "est." Round as the figures are given (e.g. 6.9 million, 39,000); never add precision. Four sections with these headings, each on its own line: What changed, Where to act, Worst disruptions, What to watch. Under 230 words, no hype. In "Where to act" and "Worst disruptions" use bullet lines starting "- ", each opening with a short **bold** lead. Otherwise plain text: no tables, no other markdown.\n${JSON.stringify(facts)}`, { modelTier: 'default', cache: false });
       el.textContent = '';
-      for (const block of r.text.split(/\n{2,}/)) {
-        const lines = block.split('\n'); const p = document.createElement(lines.length > 1 && lines[0].length < 40 ? 'div' : 'p');
-        if (p.tagName === 'DIV') { const h = document.createElement('h3'); h.textContent = lines[0].replace(/^#+\s*/, ''); const q = document.createElement('p'); q.textContent = lines.slice(1).join(' '); p.append(h, q); }
-        else p.textContent = block.replace(/^#+\s*/, '');
-        el.appendChild(p);
+      // Build the brief from Claude's text with DOM nodes only: headings, paragraphs, bullets, **bold**.
+      const inline = (node, t) => t.split(/\*\*([^*]+)\*\*/).forEach((part, i) => { if (!part) return; if (i % 2) { const b = document.createElement('strong'); b.textContent = part; node.append(b); } else node.append(part); });
+      const HEAD = /^(#+\s*)?\**\s*(what changed|where to act|worst disruptions|worst incidents|what to watch)\s*\**:?\s*$/i;
+      let list = null;
+      for (const raw of r.text.split('\n')) {
+        const line = raw.trim(); if (!line) { list = null; continue; }
+        const h = line.match(HEAD);
+        if (h || /^#+\s/.test(line)) { const e = document.createElement('h3'); e.textContent = line.replace(/^#+\s*/, '').replace(/\*\*/g, '').replace(/:$/, ''); el.append(e); list = null; continue; }
+        const li = line.match(/^(?:[-*•]|\d+[.)])\s+(.*)/);
+        if (li) { if (!list) { list = document.createElement('ul'); el.append(list); } const e = document.createElement('li'); inline(e, li[1]); list.append(e); continue; }
+        const e = document.createElement('p'); inline(e, line); el.append(e); list = null;
       }
       $('#briefMeta').textContent = 'Redrafted just now by Claude from the figures on this page.';
     } catch (e) { btn.textContent = 'Live AI unavailable'; return; }
