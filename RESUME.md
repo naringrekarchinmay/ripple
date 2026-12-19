@@ -9,8 +9,7 @@ If the session stopped because the 5-hour token limit ran out: **after 4:30–4:
 - Everything committed to the local git repo (no remote).
 
 ## Left to do (in order)
-1. Apply the independent design review's fixes (impeccable finish reviewer). If its result is lost, re-run the review: screenshots are in `.impeccable/review/`, direction contract in `.impeccable/surfaces/dashboard-index-html.md`.
-2. Small local fixes already made but not yet in the artifact: figure-caption size, tag padding.
-3. Republish the artifact with `publish_files` (same slug; get the live version with `get_artifact` first; keep `sample` declared).
-4. Write DESIGN.md (impeccable documenter) from the finished build.
-5. Final check, then send the link and summary.
+1. ~~Apply the design review's fixes~~ — done and committed; artifact updated (version 1797657770-52dd).
+2. Verdict pass from the reviewer on those fixes (recaptures in `.impeccable/review/r2-*.jpg`). Apply anything it scores partial/unresolved, then update the artifact again.
+3. Write DESIGN.md (impeccable documenter) from the finished build.
+4. Final check, then send the link and summary.
