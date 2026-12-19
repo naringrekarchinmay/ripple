@@ -47,6 +47,11 @@ export function causes(s, sens) {
         <text x="${L - 8}" y="${ly.get(c.cause) + 4}" text-anchor="end" ${sig ? 'class="t-verm" font-weight="700"' : ''}>${esc(c.label)} ${pct(c.share_n)}</text>
         <text x="${R + 8}" y="${ry.get(c.cause) + fs * 0.33}" style="font-size:${fs.toFixed(1)}px;font-weight:${sig ? 800 : 600}" ${sig ? 'class="t-verm"' : 'class="t-ink"'}>${pct(c.share_rh)} <tspan style="font-weight:500;font-size:${Math.min(fs, 13).toFixed(1)}px" fill="currentColor">${esc(c.label.replace(' & switches', '').replace(' or injured rider', ' rider').replace(', smoke & debris', ''))}</tspan></text></g>`;
     }
+    const sg = data.find(c => c.cause === 'signals');
+    if (sg && w > 420) {
+      const mx = L + (R - L) * 0.42, my = y(sg.share_n) + (y(sg.share_rh) - y(sg.share_n)) * 0.42;
+      out += `<text x="${mx + 12}" y="${my + 4}" class="t-verm" style="font-size:12.5px;font-weight:700">Rare, but each one</text><text x="${mx + 12}" y="${my + 20}" class="t-verm" style="font-size:12.5px;font-weight:700">costs ${(sg.rh_per / data.find(c => c.cause === 'train_mechanical').rh_per).toFixed(1)}× a mechanical fault</text>`;
+    }
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('height', h); svg.innerHTML = out;
     svg.querySelectorAll('g[data-c]').forEach(g => {
       const c = data.find(d => d.cause === g.dataset.c);
@@ -64,18 +69,19 @@ export function causes(s, sens) {
 export function where(s) {
   const lines = s.lines.filter(l => l.daily_riders > 20000).slice(0, 14), max = lines[0].rh;
   const perMax = Math.max(...lines.map(l => l.rh_per_1k_daily));
-  $('#lineRows').innerHTML = lines.map(l => `<div class="row" style="grid-template-columns:30px minmax(0,1fr) 62px 54px">${bullet(l.route)}
+  $('#lineRows').innerHTML = `<div class="row" style="grid-template-columns:30px minmax(0,1fr) 62px 54px;font-size:11.5px;color:var(--ink-3)"><span></span><span>Rider-hours lost</span><span class="v" style="font-weight:600">per 1k riders</span><span>Incidents</span></div>` + lines.map(l => `<div class="row" style="grid-template-columns:30px minmax(0,1fr) 62px 54px">${bullet(l.route)}
     <div class="bar"><i style="transform:scaleX(${l.rh / max})"></i><u>${short(l.rh)}</u></div>
     <span class="v" style="font-weight:600;color:${l.rh_per_1k_daily / perMax > 0.75 ? 'var(--verm)' : 'var(--ink-2)'}">${fmt(l.rh_per_1k_daily)}</span>
-    <span style="font-size:11px;color:var(--ink-3)">${fmt(l.n)} inc.</span></div>`).join('')
-    + `<div class="row" style="grid-template-columns:30px minmax(0,1fr) 62px 54px;font-size:11px;color:var(--ink-3)"><span></span><span>rider-hours</span><span class="v" style="font-weight:500">per 1k riders</span><span></span></div>`;
+    <span style="font-size:12px;color:var(--ink-3)">${fmt(l.n)}</span></div>`).join('');
   const H = s.heat, C = s.heat_count, max2 = Math.max(...H.flat());
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   let out = '<div></div>' + Array.from({ length: 24 }, (_, h) => `<div class="hx">${h % 3 === 0 ? (h === 0 ? '12a' : h < 12 ? h + 'a' : h === 12 ? '12p' : (h - 12) + 'p') : ''}</div>`).join('');
   H.forEach((row, d) => {
-    out += `<div class="hl">${days[d]}</div>` + row.map((v, h) => `<div data-d="${d}" data-h="${h}" style="background:${v ? heatCss((v / max2) ** 0.8) : 'var(--rule-2)'}"></div>`).join('');
+    out += `<div class="hl">${days[d]}</div>` + row.map((v, h) => `<div data-d="${d}" data-h="${h}" class="${d < 5 && h >= 7 && h < 10 ? 'pk' : ''}" style="background:${v ? heatCss((v / max2) ** 0.8) : 'var(--rule-2)'}"></div>`).join('');
   });
   const hm = $('#heat'); hm.innerHTML = out;
+  let am = 0; const tot = H.flat().reduce((a, b) => a + b, 0); for (let d = 0; d < 5; d++) for (let h = 7; h < 10; h++) am += H[d][h];
+  hm.insertAdjacentHTML('afterend', `<p class="hnote"><b>Outlined: weekdays 7–10 am.</b> 9% of the week's hours, ${pct(am / tot)} of the rider-hours lost.</p>`);
   hm.addEventListener('mousemove', e => {
     const c = e.target.closest('[data-h]'); if (!c) return tip(null);
     const d = +c.dataset.d, h = +c.dataset.h;
@@ -125,7 +131,9 @@ export function ridership(f) {
     let lastM = '';
     pts.forEach((q, i) => { const m = q.d.slice(0, 7); if (m !== lastM && q.d.slice(8) <= '07') { lastM = m; o += `<text x="${x(i)}" y="${h - 6}">${new Date(q.d + 'T12:00').toLocaleString('en-US', { month: 'short' })}</text>`; } });
     const line = k => pts.map((q, i) => `${x(i).toFixed(1)},${y(q[k]).toFixed(1)}`).join(' ');
-    o += `<polyline fill="none" stroke="var(--verm)" stroke-width="1.6" points="${line('p')}" opacity=".95"/><polyline fill="none" stroke="var(--ink)" stroke-width="1.3" points="${line('y')}"/>`;
+    const roll = k => pts.map((q, i) => { const s7 = pts.slice(Math.max(0, i - 6), i + 1); return `${x(i).toFixed(1)},${y(s7.reduce((a, b) => a + b[k], 0) / s7.length).toFixed(1)}`; }).join(' ');
+    o += `<polyline fill="none" stroke="var(--ink-3)" stroke-width="1" points="${line('y')}" opacity=".35"/>`;
+    o += `<polyline fill="none" stroke="var(--verm)" stroke-width="2.2" points="${roll('p')}"/><polyline fill="none" stroke="var(--ink)" stroke-width="2.2" points="${roll('y')}"/>`;
     o += `<rect class="hit" x="${p.l}" y="${p.t}" width="${w - p.l - p.r}" height="${h - p.t - p.b}" fill="transparent"/><line id="fcCur" y1="${p.t}" y2="${h - p.b}" stroke="var(--ink-3)" visibility="hidden"/>`;
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('height', h); svg.innerHTML = o;
     const hit = svg.querySelector('.hit'), cl = svg.querySelector('#fcCur');
@@ -158,6 +166,8 @@ export function ridership(f) {
 export function trust(v, s) {
   const svg = $('#scatter'), pts = v.points.filter(q => q[2] >= 300 && q[3] >= 1000);
   const ratio = v.points.reduce((a, q) => a + q[3], 0) / v.points.reduce((a, q) => a + q[2], 0);
+  const omitted = v.points.length - pts.length;
+  $('#scatterNote').textContent = `2024–2026. Each dot is one line in one month. ${omitted} line-months with almost no logged disruptions (mostly shuttles) are left off the log scale.`;
   observe(svg, w => {
     const h = Math.min(380, Math.max(260, w * 0.72)), p = { l: 54, r: 14, t: 12, b: 40 };
     const lg = q => Math.log10(Math.max(q, 100));

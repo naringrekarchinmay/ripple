@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ripple — what subway disruptions cost riders</title>
 <meta name="claude:search" content="An interactive investigation of New York City subway disruptions measured in rider-hours lost, built from public transit open data. Visitors explore a city map of where delays cost riders the most, compare causes by incidents and by riders, replay individual disruptions, size a new service alert with machine-learning models, and read an AI-written brief. It looks like a newspaper data graphic: white paper, a precise city map and vermilion heat.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="preload" href="fonts/LibreFranklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/app.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -21,7 +20,7 @@
       <span class="by">Independent analysis of MTA open data</span>
     </div>
     <h1>Signal failures are <em data-k="sig_n">13%</em> of subway disruptions but <em data-k="sig_rh">31%</em> of the time riders lose.</h1>
-    <p class="lede">Ripple routes every rider through the network and prices each of this year's <span data-k="n_ytd">18,317</span> unplanned disruptions in rider-hours — so the same failure at 8 am and at 2 am stop looking alike.</p>
+    <p class="lede">Ripple routes every rider through the network and prices each of this year's <span data-k="n_ytd">18,317</span> unplanned disruptions in rider-hours, so a failure at 8 am no longer counts the same as one at 2 am.</p>
     <div class="figs">
       <div class="fig"><b data-k="rh_ytd">7.0M</b><span>rider-hours lost, est., Jan 1 – <span data-k="through">Nov 29</span> · <i data-k="rh_chg">+11%</i> vs 2025</span></div>
       <div class="fig"><b data-k="top10">57%</b><span>of those hours come from the worst 10% of disruptions</span></div>
@@ -99,7 +98,7 @@
     <div class="grid2">
       <div class="panel reveal">
         <h3>Rider-hours lost by line, 2026</h3>
-        <p class="note">Bar: total rider-hours. Right: hours per 1,000 daily riders on the line, a fairer view of reliability.</p>
+        <p class="note">Total rider-hours, then hours per 1,000 daily riders: a fairer view of reliability. The two worst per rider are in vermilion.</p>
         <div class="rows" id="lineRows"></div>
       </div>
       <div class="panel reveal">
@@ -170,10 +169,10 @@
     <div class="grid3">
       <div class="panel reveal">
         <h3>Daily subway entries, actual vs expected</h3>
-        <p class="note">Last 120 days, systemwide or for one station.</p>
+        <p class="note">Last 120 days, systemwide or for one station. Lines are 7-day averages; the faint line is daily actual entries.</p>
         <select id="stSel" aria-label="Station"></select>
         <svg class="chart" id="fcChart" role="img" aria-label="Actual and expected daily entries" style="margin-top:12px"></svg>
-        <div class="keyrow" style="margin-top:8px"><span style="--c:var(--ink)">Actual</span><span style="--c:var(--verm)">Expected</span></div>
+        <div class="keyrow" style="margin-top:8px"><span style="--c:var(--ink)">Actual, 7-day avg</span><span style="--c:var(--verm)">Expected, 7-day avg</span></div>
       </div>
       <div class="panel reveal">
         <div class="bill"><span data-k="wape">7.3%</span><small>average daily error per station, against <span data-k="wape_b">11.9%</span> for "same day last week"</small></div>
@@ -196,7 +195,7 @@
     <div class="grid2">
       <div class="panel reveal">
         <h3>Ripple estimate vs MTA excess journey time, by line and month</h3>
-        <p class="note">2024–2026. Each dot is one line in one month.</p>
+        <p class="note" id="scatterNote">2024–2026. Each dot is one line in one month.</p>
         <svg class="chart" id="scatter" role="img" aria-label="Scatter plot of Ripple estimates against MTA excess journey time"></svg>
       </div>
       <div class="panel reveal">

@@ -47,7 +47,7 @@ export const isDark = () => {
 // sequential heat ramp amber -> vermilion -> crimson, t in [0,1]
 export function heat(t) {
   const stops = isDark()
-    ? [[74, 52, 16], [201, 138, 0], [255, 106, 61], [255, 79, 126]]
+    ? [[92, 64, 14], [214, 146, 0], [240, 85, 42], [216, 38, 79]]
     : [[255, 225, 166], [255, 176, 0], [242, 71, 28], [158, 11, 59]];
   t = Math.max(0, Math.min(1, t)) * (stops.length - 1);
   const i = Math.min(Math.floor(t), stops.length - 2), f = t - i;

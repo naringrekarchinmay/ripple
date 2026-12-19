@@ -45,7 +45,13 @@ export async function heroMap(opts) {
     const pts = hot.slice(0, 3).map((s, i) => { const [x, y] = vp.project([s.lon, s.lat]); return { i, x, y, ly: y }; }).sort((a, b) => a.y - b.y);
     for (let k = 1; k < pts.length; k++) if (pts[k].ly - pts[k - 1].ly < 38) pts[k].ly = pts[k - 1].ly + 38;
     pts.forEach(p => { const c = callouts[p.i]; c.style.left = p.x + 'px'; c.style.top = p.ly + 'px'; c.style.setProperty('--dy', (p.y - p.ly) + 'px'); });
-    BOROS.forEach(([, lo, la], i) => { const [x, y] = vp.project([lo, la]); boroEls[i].style.left = x + 'px'; boroEls[i].style.top = y + 'px'; });
+    const boxes = pts.map(p => { const r = callouts[p.i].getBoundingClientRect(); return [p.x, p.ly - r.height / 2, p.x + 12 + r.width, p.ly + r.height / 2]; });
+    BOROS.forEach(([, lo, la], i) => {
+      const [x, y] = vp.project([lo, la]), e = boroEls[i];
+      e.style.left = x + 'px'; e.style.top = y + 'px';
+      const hit = boxes.some(([x0, y0, x1, y1]) => x + 40 > x0 && x - 40 < x1 && y + 10 > y0 && y - 10 < y1);
+      e.style.visibility = hit ? 'hidden' : 'visible';
+    });
   }
   function fit() {
     const w = el.clientWidth || 1200, h = el.clientHeight || 800;
@@ -66,9 +72,9 @@ export async function heroMap(opts) {
     const ring = (time / 40) % 1;
     return [
       new D.GeoJsonLayer({ id: 'land', data: basemap, filled: true, stroked: true, getFillColor: colors.land, getLineColor: colors.coast, lineWidthMinPixels: 1 }),
-      new D.PathLayer({ id: 'heat', data: segments, pickable: true, getPath: s => s.p, widthUnits: 'pixels', capRounded: true, jointRounded: true,
-        getWidth: s => { const r = val(s) / segMax; return r < 0.004 ? 0 : 1 + 26 * r ** 0.75; },
-        getColor: s => [...heat(Math.min(1, (val(s) / segMax) ** 0.5 * 1.2)), 205],
+      new D.PathLayer({ id: 'heat', data: segments, pickable: true, getPath: s => s.p, widthUnits: 'pixels', capRounded: false, jointRounded: true,
+        getWidth: s => { const r = val(s) / segMax; return r < 0.004 ? 0 : Math.min(18, 1 + 22 * r ** 0.75); },
+        getColor: s => { const r = Math.min(1, (val(s) / segMax) ** 0.5 * 1.2); return [...heat(r), colors.dark ? Math.round(110 + 130 * r) : 205]; },
         updateTriggers: { getWidth: [h0, Math.round(f * 20)], getColor: [h0, Math.round(f * 20), colors.dark] } }),
       new D.PathLayer({ id: 'routes', data: routes, getPath: r => r.path, getColor: r => [...rgb(r.color), colors.dark ? 200 : 230], widthUnits: 'pixels', getWidth: 1.6, jointRounded: true }),
       new D.TripsLayer({ id: 'trips', data: trips, getPath: d => d.p, getTimestamps: d => d.t, getColor: colors.flow, widthMinPixels: 2, capRounded: true, jointRounded: true,
