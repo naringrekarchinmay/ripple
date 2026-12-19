@@ -32,7 +32,7 @@ def r0(x):
 
 def main():
     cal, frame = calibrate(write=False)
-    K = cal["coef_ours"]
+    K = 1.0  # raw estimates; the fitted slope is reported, not applied
     u = pd.read_parquet(PROC / "event_impacts_raw.parquet")
     u["rider_hours"] = u.rider_hours_raw * K
     u["year"] = u.start.dt.year

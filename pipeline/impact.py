@@ -18,7 +18,7 @@ pd.set_option("future.infer_string", False)
 ROOT = Path(__file__).resolve().parent.parent
 RAW, PROC = ROOT / "data/raw", ROOT / "data/processed"
 DAYTYPES = ["weekday", "saturday", "sunday"]
-ALIAS = {"6X": "6", "7X": "7", "FX": "F", "S": "GS", "Z": "J"}
+ALIAS = {"6X": "6", "7X": "7", "FX": "F", "S": "GS"}
 DELAY = {"minor": 2.0, "moderate": 5.0, "major": 10.0, "suspension": 15.0}   # minutes per direct rider (pre-calibration)
 KNOCK_ON = 0.3        # share of the direct delay felt by riders elsewhere on the same line-direction
 NO_LOC_SHARE = 0.5    # delay share for all line riders when the alert names no location
@@ -149,8 +149,7 @@ class Engine:
         line = direct = 0.0
         rh = 0.0
         by_route = {}
-        for r in routes:
-            r = ALIAS.get(r, r)
+        for r in dict.fromkeys(ALIAS.get(x, x) for x in routes):
             rh0 = rh
             for d in dirs:
                 L = self.route_riders(r, d)[t * 24:(t + 1) * 24]

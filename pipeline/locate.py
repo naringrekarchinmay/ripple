@@ -13,7 +13,7 @@ ALIAS = {"6X": "6", "7X": "7", "FX": "F", "S": "GS", "SR": "H", "SF": "FS", "SIR
 STOPWORDS = r"(?=\s+(?:while|after|as|due|because|so|until|for|in both|and we|where|when|to allow|following)\b|[.,;:!?(]|$)"
 P_BETWEEN = re.compile(r"\bbetween\s+(.+?)\s+and\s+(.+?)" + STOPWORDS, re.I)
 P_FROM = re.compile(r"\bfrom\s+(.+?)\s+to\s+(.+?)" + STOPWORDS, re.I)
-P_AT = re.compile(r"\b(?:at|near|approaching|leaving|outside|entering)\s+(?:the\s+)?(.+?)" + STOPWORDS, re.I)
+P_AT = re.compile(r"\b(?:at|near|approaching|leaving|outside|entering|bypassing|bypass|skipping|skip)\s+(?:the\s+)?(.+?)" + STOPWORDS, re.I)
 
 ABBR = [(r"\bstreet\b", "st"), (r"\bavenue\b", "av"), (r"\bave\b", "av"), (r"\bboulevard\b", "blvd"),
         (r"\bparkway\b", "pkwy"), (r"\bsquare\b", "sq"), (r"\bplace\b", "pl"), (r"\broad\b", "rd"),
@@ -56,60 +56,103 @@ def candidates(routes):
     return {f"{sid}|{i}": v for sid in ids for i, v in enumerate(variants[sid])}
 
 
-def match(text: str, routes, threshold: int = 82):
+NUM = re.compile(r"\d+")
+GENERIC = {"st", "av", "sq", "pl", "rd", "blvd", "pkwy", "ctr", "jct", "hwy", "the", "of", "and"}
+
+
+def match(text: str, routes, threshold: int = 86):
+    """Station id for a station mention, constrained to the alert's routes.
+    Exact normalized name first; then fuzzy, but numbers in the mention must appear in the candidate
+    and at least one distinctive word must be shared (prevents 'Jamaica-179 St' -> 'Smith-9 Sts')."""
     if not text:
         return None
-    q = norm(text)
-    if not q or len(q) < 3:
+    q = norm(re.split(r"\s+(?:and|then|or)\s+", text)[0])
+    if not q or len(q) < 2:
         return None
     cand = candidates(tuple(routes))
-    best = process.extractOne(q, cand, scorer=fuzz.WRatio)
+    exact = [k for k, v in cand.items() if v == q]
+    if exact:
+        return exact[0].split("|")[0]
+    qn = set(NUM.findall(q))
+    qw = {w for w in q.split() if w not in GENERIC and not w.isdigit()}
+    def ok(v):
+        vn = set(NUM.findall(v))
+        if qn and not qn <= vn:
+            return False
+        vw = {w for w in v.split() if w not in GENERIC and not w.isdigit()}
+        return bool(qw & vw) or (not qw and qn and qn <= vn)
+    pool = {k: v for k, v in cand.items() if ok(v)}
+    if not pool:
+        return None
+    best = process.extractOne(q, pool, scorer=fuzz.token_set_ratio)
     if best and best[1] >= threshold:
         return best[2].split("|")[0]
     return None
 
 
-def extract(header: str):
-    """Return (loc_type, loc1_text, loc2_text) using the first matching pattern."""
-    h = header.replace("\n", " ") if isinstance(header, str) else ""
+P_CLAUSE = re.compile(r"\b(?:while|after|due to|because of|following)\b(.*)", re.I)
+
+
+def _patterns(h):
     m = P_BETWEEN.search(h)
     if m:
         return "between", m.group(1), m.group(2)
     m = P_AT.search(h)
     if m:
         return "at", m.group(1), ""
+    return None
+
+
+def extract(header: str):
+    """(loc_type, loc1_text, loc2_text): the incident clause ('while/after ... at X') wins over the service span."""
+    h = header.replace("\n", " ") if isinstance(header, str) else ""
+    c = P_CLAUSE.search(h)
+    if c:
+        got = _patterns(c.group(1))
+        if got:
+            return got
+    got = _patterns(h)
+    if got:
+        return got
     m = P_FROM.search(h)
     if m:
         return "segment", m.group(1), m.group(2)
     return "none", "", ""
 
 
+def candidates_text(header):
+    """Location readings in priority order: incident clause, whole header, service span."""
+    h = header.replace("\n", " ") if isinstance(header, str) else ""
+    out = []
+    c = P_CLAUSE.search(h)
+    if c:
+        g = _patterns(c.group(1))
+        if g:
+            out.append(g)
+    for p, t in ((P_BETWEEN, "between"), (P_AT, "at")):
+        for m in p.finditer(h):
+            out.append((t, m.group(1), m.group(2) if t == "between" else ""))
+    m = P_FROM.search(h)
+    if m:
+        out.append(("segment", m.group(1), m.group(2)))
+    return out
+
+
 def locate(header: str, routes):
-    t, a, b = extract(header)
-    s1 = match(a, routes) if a else None
-    s2 = match(b, routes) if b else None
-    if t == "between" and not (s1 and s2):  # "between Queens and Manhattan" etc.
-        t = "area" if not (s1 or s2) else "at"
-        s1 = s1 or s2
-        s2 = None
-    if t == "at" and not s1:
-        t = "none"
-    return t, s1, s2
-
-
-if __name__ == "__main__":
-    tests = [
-        ("There is no J train service between Chambers St and Broad St in both directions while we investigate why a train's brakes activated at Broad St.", ["J"]),
-        ("Uptown 6 trains are delayed while we request EMS assistance for someone on a train at 33 St.", ["6"]),
-        ("Downtown A D trains are running with delays while our track inspection train inspects tracks in Manhattan.", ["A", "D"]),
-        ("Southbound A C trains are running on the D line from 59 St to W 4 St-Wash Sq while we address a switch problem at 59 St.", ["A", "C", "D"]),
-        ("L trains are delayed in both directions while emergency teams respond to someone who was struck by a train at East 105 St.", ["L"]),
-        ("Northbound R trains are running with delays after we investigated a report of someone being disruptive on a train at Atlantic Av-Barclays Ctr.", ["R"]),
-    ]
-    _, _, names = tables()
-    for h, r in tests:
-        t, a, b = locate(h, r)
-        print(t, names.get(a), names.get(b), "|", h[:70])
+    area = False
+    for t, a, b in candidates_text(header):
+        s1 = match(a, routes) if a else None
+        s2 = match(b, routes) if b else None
+        if t in ("between", "segment"):
+            if s1 and s2:
+                return t, s1, s2
+            if s1 or s2:
+                return "at", s1 or s2, None
+            area = area or t == "between"
+            continue
+        if s1:
+            return "at", s1, None
+    return ("area" if area else "none"), None, None
 
 
 BORO = {"manhattan": "M", "bronx": "Bx", "brooklyn": "Bk", "queens": "Q", "staten island": "SI"}

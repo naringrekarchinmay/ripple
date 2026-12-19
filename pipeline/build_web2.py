@@ -30,7 +30,7 @@ def incidents(E, u, sname, sll, cx_of, cxw):
     for r in pick.itertuples():
         t = 0 if r.start.dayofweek < 5 else (1 if r.start.dayofweek == 5 else 2)
         w = E.window(r.start, r.dur_used)
-        routes = [ALIAS.get(x, x) for x in r.loc_routes.split() if x]
+        routes = list(dict.fromkeys(ALIAS.get(x, x) for x in r.loc_routes.split() if x))
         dirs = (0, 1) if r.dir in ("both", "unknown") else (int(r.dir),)
         stops_hit = []
         mask = np.zeros(len(E.pairs), bool)

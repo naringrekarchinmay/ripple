@@ -49,6 +49,7 @@ def load():
     s = pd.read_parquet(LAB / "sample.parquet")
     df = s.merge(lab, left_on="event_id", right_on="id", how="inner")
     df["x"] = (df["routes"] + " | " + df["fs"] + " | " + df["text"]).str.lower()
+    df["cause"] = df["cause"].replace({"congestion": "other"})
     for c in ["x", "cause", "severity", "text"]:
         df[c] = df[c].astype(object)
     return df
@@ -106,15 +107,23 @@ if __name__ == "__main__":
     out.to_parquet(PROC / "event_classes.parquet")
     print(out.cause.value_counts(normalize=True).round(3))
 
-    # browser model: word-only, pruned vocabulary
-    wm = model(word_only=True).fit(df.x, y)
-    vec, lr = wm.steps[0][1], wm.steps[1][1]
-    vocab = vec.get_feature_names_out()
-    keep = np.argsort(-np.abs(lr.coef_).max(0))[:4000]
+    # browser models: word-only. idf is kept for the FULL vocabulary (needed for the L2 norm); coefficients only for top terms
+    def export_model(yv, top=4000):
+        wm = model(word_only=True).fit(df.x, yv)
+        vec, lr = wm.steps[0][1], wm.steps[1][1]
+        vocab = vec.get_feature_names_out()
+        keep = set(np.argsort(-np.abs(lr.coef_).max(0))[:top].tolist())
+        coef = lr.coef_ if lr.coef_.shape[0] > 1 else np.vstack([-lr.coef_[0], lr.coef_[0]])
+        icpt = lr.intercept_ if len(lr.intercept_) > 1 else np.array([-lr.intercept_[0], lr.intercept_[0]])
+        fix = df.x.iloc[:40].tolist()
+        return wm, {"classes": lr.classes_.tolist(), "intercept": icpt.round(5).tolist(),
+                    "idf": {vocab[i]: round(float(vec.idf_[i]), 4) for i in range(len(vocab))},
+                    "coef": {vocab[i]: [round(float(c), 4) for c in coef[:, i]] for i in sorted(keep)},
+                    "fixtures": [{"x": x, "p": wm.predict_proba([x])[0].round(4).tolist()} for x in fix]}
+    _, cm = export_model(y)
+    _, sm = export_model(df.severity.astype(object).values, top=3000)
     export = {
-        "classes": lr.classes_.tolist(),
-        "intercept": lr.intercept_.round(4).tolist(),
-        "terms": {vocab[i]: [round(float(vec.idf_[i]), 3), [round(float(c), 3) for c in lr.coef_[:, i]]] for i in keep},
+        **cm, "severity_model": sm,
         "cv": {k: {"accuracy": round(a, 3), "macro_f1": round(f, 3)} for k, (a, f) in res.items()},
         "severity_accuracy": round(sev_acc, 3), "planned_accuracy": round(pl_acc, 3), "n_labeled": len(df),
     }
