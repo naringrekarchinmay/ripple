@@ -81,9 +81,10 @@ export function askUI() {
   qs.innerHTML = SUGGEST.map(([q], i) => `<button type="button" class="chip" data-q="${i}">${esc(q)}</button>`).join('');
   form.hidden = true;
   const empty = add('a', 'The answer appears here.'); empty.classList.add('empty');
-  getSample(3000).then(s => {
+  $('#askMeta').textContent = 'Pick a question; the answer is computed from this page\'s data. When the page runs with live AI, you can also ask your own.';
+  // No timeout here: live AI can connect well after load, and the box should appear whenever it does.
+  getSample().then(s => {
     if (s) { form.hidden = false; $('#askMeta').textContent = 'Claude answers with tool calls over this page\'s data: every 2026 disruption, the rankings and the models. Ask anything, or start with a question below.'; }
-    else $('#askMeta').textContent = 'Pick a question; the answer is computed from this page\'s data. When the page runs with live AI, you can also ask your own.';
   });
   qs.addEventListener('click', async e => {
     const b = e.target.closest('[data-q]'); if (!b) return;
