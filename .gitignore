@@ -1,0 +1,8 @@
+.venv/
+data/raw/
+data/processed/
+__pycache__/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.DS_Store

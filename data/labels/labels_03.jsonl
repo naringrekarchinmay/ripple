@@ -1,0 +1,395 @@
+{"id":"161443","cause":"other","planned":false,"direction":"unknown","loc_type":"none","loc1":"","loc2":"","severity":"minor"}
+{"id":"132816","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Atlantic Av-Barclays Ctr","loc2":"","severity":"moderate"}
+{"id":"11260","cause":"brakes_activated","planned":false,"direction":"both","loc_type":"at","loc1":"Lexington Av/59 St","loc2":"","severity":"major"}
+{"id":"211871","cause":"brakes_activated","planned":false,"direction":"both","loc_type":"near","loc1":"34 St-Hudson Yards","loc2":"","severity":"major"}
+{"id":"118591","cause":"police","planned":false,"direction":"both","loc_type":"at","loc1":"5 Av/59 St","loc2":"","severity":"major"}
+{"id":"119364","cause":"signals","planned":false,"direction":"south","loc_type":"near","loc1":"145 St","loc2":"","severity":"major"}
+{"id":"84812","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Forest Hills-71 Av","loc2":"","severity":"moderate"}
+{"id":"3685","cause":"other","planned":false,"direction":"south","loc_type":"at","loc1":"W 4 St - Wash Sq","loc2":"","severity":"minor"}
+{"id":"70402","cause":"medical","planned":false,"direction":"both","loc_type":"at","loc1":"Canarsie-Rockaway Pkwy","loc2":"","severity":"minor"}
+{"id":"8160","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"area","loc1":"Brooklyn","loc2":"","severity":"minor"}
+{"id":"51384","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Kingston-Throop Avs","loc2":"","severity":"moderate"}
+{"id":"8590","cause":"fire_smoke_debris","planned":false,"direction":"both","loc_type":"at","loc1":"72 St","loc2":"","severity":"major"}
+{"id":"4085","cause":"signals","planned":false,"direction":"north","loc_type":"near","loc1":"Cathedral Pkwy (110 St)","loc2":"","severity":"minor"}
+{"id":"3724","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"near","loc1":"4 Av - 9 St","loc2":"","severity":"moderate"}
+{"id":"155304","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Spring St","loc2":"","severity":"moderate"}
+{"id":"11958","cause":"train_mechanical","planned":false,"direction":"unknown","loc_type":"at","loc1":"Canarsie-Rockaway Pkwy","loc2":"","severity":"moderate"}
+{"id":"227962","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"near","loc1":"8 Av","loc2":"","severity":"moderate"}
+{"id":"30130","cause":"police","planned":false,"direction":"both","loc_type":"at","loc1":"Hoyt-Schermerhorn Sts","loc2":"","severity":"moderate"}
+{"id":"47570","cause":"power","planned":false,"direction":"both","loc_type":"near","loc1":"Jamaica Center-Parsons/Archer","loc2":"","severity":"major"}
+{"id":"92386","cause":"fire_smoke_debris","planned":false,"direction":"both","loc_type":"at","loc1":"Ft Washington Ave/180th St","loc2":"","severity":"moderate"}
+{"id":"152749","cause":"person_on_track","planned":false,"direction":"both","loc_type":"at","loc1":"Cathedral Pkwy (110 St)","loc2":"","severity":"suspension"}
+{"id":"125334","cause":"signals","planned":false,"direction":"both","loc_type":"near","loc1":"86 St","loc2":"","severity":"major"}
+{"id":"68347","cause":"signals","planned":false,"direction":"north","loc_type":"near","loc1":"Forest Hills-71 Av","loc2":"","severity":"moderate"}
+{"id":"71827","cause":"crew","planned":false,"direction":"north","loc_type":"segment","loc1":"Great Kills","loc2":"St George","severity":"moderate"}
+{"id":"126400","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"near","loc1":"Chambers St","loc2":"","severity":"moderate"}
+{"id":"87104","cause":"signals","planned":false,"direction":"south","loc_type":"at","loc1":"Atlantic Av-Barclays Ctr","loc2":"","severity":"moderate"}
+{"id":"1270","cause":"signals","planned":false,"direction":"south","loc_type":"near","loc1":"Hoyt - Schermerhorn Sts","loc2":"","severity":"moderate"}
+{"id":"201408","cause":"fire_smoke_debris","planned":false,"direction":"south","loc_type":"near","loc1":"7 Av","loc2":"","severity":"moderate"}
+{"id":"5959","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"Queens Plaza","loc2":"","severity":"minor"}
+{"id":"175186","cause":"planned_work","planned":true,"direction":"both","loc_type":"near","loc1":"Court St","loc2":"","severity":"major"}
+{"id":"1354","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Broad Channel","loc2":"Rockaway Park - Beach 116 St","severity":"moderate"}
+{"id":"237050","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"74 St-Broadway","loc2":"","severity":"moderate"}
+{"id":"192882","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"DeKalb Av","loc2":"","severity":"moderate"}
+{"id":"195208","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"Euclid Av","loc2":"","severity":"moderate"}
+{"id":"126084","cause":"signals","planned":false,"direction":"both","loc_type":"near","loc1":"3 Av","loc2":"","severity":"moderate"}
+{"id":"47770","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"Whitehall St-South Ferry","loc2":"","severity":"major"}
+{"id":"87160","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"62 St","loc2":"","severity":"moderate"}
+{"id":"207187","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"34th St","loc2":"","severity":"moderate"}
+{"id":"80738","cause":"track","planned":false,"direction":"south","loc_type":"at","loc1":"Kingston Av","loc2":"","severity":"moderate"}
+{"id":"1624","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"at","loc1":"Kings Hwy","loc2":"","severity":"moderate"}
+{"id":"28073","cause":"fire_smoke_debris","planned":false,"direction":"both","loc_type":"area","loc1":"between Brooklyn and Manhattan","loc2":"","severity":"major"}
+{"id":"181445","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"Broad St","loc2":"","severity":"major"}
+{"id":"7888","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"near","loc1":"23 St","loc2":"","severity":"moderate"}
+{"id":"65989","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"at","loc1":"96 St","loc2":"","severity":"moderate"}
+{"id":"193431","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"Vernon Blvd-Jackson Av","loc2":"","severity":"moderate"}
+{"id":"145740","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"at","loc1":"Canal St","loc2":"","severity":"moderate"}
+{"id":"19251","cause":"planned_work","planned":true,"direction":"north","loc_type":"segment","loc1":"Burnside Av","loc2":"149 St-Grand Concourse","severity":"moderate"}
+{"id":"11946","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"none","loc1":"","loc2":"","severity":"minor"}
+{"id":"24057","cause":"power","planned":false,"direction":"both","loc_type":"between","loc1":"59 St-Columbus Circle","loc2":"72 St","severity":"minor"}
+{"id":"134552","cause":"fire_smoke_debris","planned":false,"direction":"both","loc_type":"at","loc1":"DeKalb Av","loc2":"","severity":"moderate"}
+{"id":"5243","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Broad Channel","loc2":"Rockaway Park - Beach 116 St","severity":"moderate"}
+{"id":"25717","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"at","loc1":"Lexington Av/63 St","loc2":"","severity":"moderate"}
+{"id":"184339","cause":"planned_work","planned":true,"direction":"south","loc_type":"near","loc1":"Times Sq-42 St","loc2":"","severity":"moderate"}
+{"id":"157431","cause":"planned_work","planned":true,"direction":"both","loc_type":"area","loc1":"Brooklyn","loc2":"","severity":"major"}
+{"id":"230396","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Grand St","loc2":"","severity":"moderate"}
+{"id":"46059","cause":"fire_smoke_debris","planned":false,"direction":"north","loc_type":"at","loc1":"Middle Village-Metropolitan Av","loc2":"","severity":"minor"}
+{"id":"31249","cause":"planned_work","planned":true,"direction":"north","loc_type":"at","loc1":"Hunts Point Av","loc2":"","severity":"moderate"}
+{"id":"62287","cause":"crew","planned":false,"direction":"unknown","loc_type":"none","loc1":"","loc2":"","severity":"minor"}
+{"id":"49375","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Ozone Park-Lefferts Blvd","loc2":"","severity":"minor"}
+{"id":"168457","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"at","loc1":"Junction Blvd","loc2":"","severity":"moderate"}
+{"id":"50278","cause":"train_mechanical","planned":false,"direction":"both","loc_type":"at","loc1":"125 St","loc2":"","severity":"major"}
+{"id":"7631","cause":"fire_smoke_debris","planned":false,"direction":"north","loc_type":"at","loc1":"Marcy Av","loc2":"","severity":"minor"}
+{"id":"39665","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Times Sq-42 St","loc2":"","severity":"moderate"}
+{"id":"60139","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Broadway Junction","loc2":"","severity":"minor"}
+{"id":"2776","cause":"signals","planned":false,"direction":"south","loc_type":"at","loc1":"Roosevelt Island","loc2":"","severity":"moderate"}
+{"id":"39255","cause":"signals","planned":false,"direction":"both","loc_type":"near","loc1":"Woodlawn","loc2":"","severity":"major"}
+{"id":"41170","cause":"fire_smoke_debris","planned":false,"direction":"south","loc_type":"near","loc1":"Chambers St","loc2":"","severity":"moderate"}
+{"id":"111495","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"at","loc1":"Fulton St","loc2":"","severity":"moderate"}
+{"id":"256868","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"Crown Heights-Utica Av","loc2":"","severity":"moderate"}
+{"id":"188895","cause":"track","planned":false,"direction":"north","loc_type":"near","loc1":"47-50 Sts-Rockefeller Ctr","loc2":"","severity":"moderate"}
+{"id":"190827","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"at","loc1":"Jamaica-179 St","loc2":"","severity":"moderate"}
+{"id":"18254","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"Atlantic Av-Barclays Ctr","loc2":"","severity":"moderate"}
+{"id":"31543","cause":"planned_work","planned":true,"direction":"north","loc_type":"at","loc1":"103 St","loc2":"","severity":"moderate"}
+{"id":"181030","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"14 St-Union Sq","loc2":"","severity":"moderate"}
+{"id":"20719","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"34 St-Penn Station","loc2":"","severity":"moderate"}
+{"id":"68293","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Eastern Pkwy-Brooklyn Museum","loc2":"","severity":"moderate"}
+{"id":"194699","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Euclid Av","loc2":"","severity":"moderate"}
+{"id":"97749","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"14 St-Union Sq","loc2":"","severity":"moderate"}
+{"id":"128500","cause":"police","planned":false,"direction":"both","loc_type":"at","loc1":"161 St-Yankee Stadium","loc2":"","severity":"moderate"}
+{"id":"25974","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"Queens Plaza","loc2":"","severity":"moderate"}
+{"id":"19743","cause":"police","planned":false,"direction":"both","loc_type":"at","loc1":"Grand Av-Newtown","loc2":"","severity":"moderate"}
+{"id":"47447","cause":"signals","planned":false,"direction":"unknown","loc_type":"at","loc1":"Broad St","loc2":"","severity":"minor"}
+{"id":"134581","cause":"planned_work","planned":true,"direction":"south","loc_type":"near","loc1":"Chambers St","loc2":"","severity":"moderate"}
+{"id":"143091","cause":"fire_smoke_debris","planned":false,"direction":"both","loc_type":"between","loc1":"Avenue J","loc2":"Sheepshead Bay","severity":"major"}
+{"id":"31943","cause":"track","planned":false,"direction":"south","loc_type":"at","loc1":"Euclid Av","loc2":"","severity":"moderate"}
+{"id":"126262","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"36 St","loc2":"","severity":"moderate"}
+{"id":"15797","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"near","loc1":"Cortelyou Rd","loc2":"","severity":"moderate"}
+{"id":"143566","cause":"police","planned":false,"direction":"both","loc_type":"at","loc1":"Hoyt-Schermerhorn Sts","loc2":"","severity":"major"}
+{"id":"224181","cause":"congestion","planned":true,"direction":"both","loc_type":"at","loc1":"W 4 St-Wash Sq","loc2":"","severity":"major"}
+{"id":"264846","cause":"police","planned":false,"direction":"both","loc_type":"at","loc1":"Broad St","loc2":"","severity":"moderate"}
+{"id":"179933","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Euclid Av","loc2":"","severity":"moderate"}
+{"id":"51044","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"14 St-Union Sq","loc2":"","severity":"moderate"}
+{"id":"134841","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"at","loc1":"Canal St","loc2":"","severity":"moderate"}
+{"id":"267560","cause":"signals","planned":false,"direction":"north","loc_type":"near","loc1":"33 St","loc2":"","severity":"moderate"}
+{"id":"166305","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"at","loc1":"Bergen St","loc2":"","severity":"moderate"}
+{"id":"121131","cause":"brakes_activated","planned":false,"direction":"both","loc_type":"at","loc1":"St Lawrence Av","loc2":"","severity":"moderate"}
+{"id":"24972","cause":"signals","planned":false,"direction":"south","loc_type":"at","loc1":"14 St-Union Sq","loc2":"","severity":"moderate"}
+{"id":"250689","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"World Trade Center","loc2":"","severity":"moderate"}
+{"id":"6720","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"E 180 St","loc2":"","severity":"moderate"}
+{"id":"136173","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"125 St","loc2":"","severity":"moderate"}
+{"id":"14689","cause":"signals","planned":false,"direction":"unknown","loc_type":"near","loc1":"DeKalb Av","loc2":"","severity":"moderate"}
+{"id":"169242","cause":"planned_work","planned":true,"direction":"south","loc_type":"near","loc1":"63 Dr-Rego Park","loc2":"","severity":"moderate"}
+{"id":"269213","cause":"planned_work","planned":true,"direction":"north","loc_type":"near","loc1":"7 Av","loc2":"","severity":"moderate"}
+{"id":"37107","cause":"planned_work","planned":true,"direction":"south","loc_type":"at","loc1":"Lexington Av/63 St","loc2":"","severity":"moderate"}
+{"id":"195078","cause":"planned_work","planned":true,"direction":"north","loc_type":"at","loc1":"Fulton St","loc2":"","severity":"minor"}
+{"id":"53018","cause":"medical","planned":false,"direction":"both","loc_type":"at","loc1":"8 Av","loc2":"","severity":"minor"}
+{"id":"2207","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"none","loc1":"","loc2":"","severity":"minor"}
+{"id":"818","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Eastchester - Dyre Av","loc2":"Bowling Green","severity":"minor"}
+{"id":"35840","cause":"planned_work","planned":true,"direction":"both","loc_type":"at","loc1":"Chambers St","loc2":"","severity":"major"}
+{"id":"238717","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Parkside Av","loc2":"","severity":"moderate"}
+{"id":"222900","cause":"planned_work","planned":true,"direction":"north","loc_type":"at","loc1":"W 4 St-Wash Sq","loc2":"","severity":"moderate"}
+{"id":"53156","cause":"planned_work","planned":true,"direction":"south","loc_type":"between","loc1":"Eastchester-Dyre Av","loc2":"Morris Park","severity":"minor"}
+{"id":"187414","cause":"other","planned":false,"direction":"both","loc_type":"segment","loc1":"Harlem-148 St","loc2":"96 St","severity":"major"}
+{"id":"148856","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Times Sq-42 St","loc2":"","severity":"moderate"}
+{"id":"231517","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Canal St","loc2":"","severity":"moderate"}
+{"id":"44417","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"86 St","loc2":"","severity":"moderate"}
+{"id":"30386","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"42 St-Port Authority Bus Terminal","loc2":"","severity":"moderate"}
+{"id":"19813","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Eastchester-Dyre Av","loc2":"Grand Central-42 St","severity":"minor"}
+{"id":"7638","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"at","loc1":"Jay St-MetroTech","loc2":"","severity":"moderate"}
+{"id":"137952","cause":"person_on_track","planned":false,"direction":"north","loc_type":"at","loc1":"3 Av-149 St","loc2":"","severity":"moderate"}
+{"id":"172001","cause":"fire_smoke_debris","planned":false,"direction":"south","loc_type":"near","loc1":"Lexington Av/59 St","loc2":"","severity":"major"}
+{"id":"171465","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"near","loc1":"175 St","loc2":"","severity":"moderate"}
+{"id":"235258","cause":"signals","planned":false,"direction":"north","loc_type":"at","loc1":"Canal St","loc2":"","severity":"moderate"}
+{"id":"60657","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"1 Av","loc2":"","severity":"moderate"}
+{"id":"152532","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"47-50 Sts-Rockefeller Ctr","loc2":"","severity":"moderate"}
+{"id":"84023","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Chambers St","loc2":"","severity":"moderate"}
+{"id":"46381","cause":"crew","planned":false,"direction":"unknown","loc_type":"none","loc1":"","loc2":"","severity":"suspension"}
+{"id":"232187","cause":"planned_work","planned":true,"direction":"north","loc_type":"near","loc1":"Prince St","loc2":"","severity":"moderate"}
+{"id":"233661","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"at","loc1":"Cortlandt St","loc2":"","severity":"moderate"}
+{"id":"196674","cause":"signals","planned":false,"direction":"both","loc_type":"near","loc1":"Clifton","loc2":"","severity":"major"}
+{"id":"114131","cause":"person_on_track","planned":false,"direction":"south","loc_type":"at","loc1":"42 St-Port Authority Bus Terminal","loc2":"","severity":"moderate"}
+{"id":"257223","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Atlantic Av-Barclays Ctr","loc2":"","severity":"moderate"}
+{"id":"106273","cause":"train_mechanical","planned":false,"direction":"both","loc_type":"at","loc1":"Queens Plaza","loc2":"","severity":"moderate"}
+{"id":"159584","cause":"other","planned":false,"direction":"unknown","loc_type":"none","loc1":"","loc2":"","severity":"moderate"}
+{"id":"106984","cause":"train_mechanical","planned":false,"direction":"both","loc_type":"at","loc1":"5 Av","loc2":"","severity":"moderate"}
+{"id":"142814","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"near","loc1":"Brooklyn Bridge-City Hall","loc2":"","severity":"moderate"}
+{"id":"229283","cause":"planned_work","planned":true,"direction":"north","loc_type":"near","loc1":"8 Av","loc2":"","severity":"moderate"}
+{"id":"13821","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"at","loc1":"Broadway Junction","loc2":"","severity":"moderate"}
+{"id":"3927","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Grand Central - 42 St","loc2":"","severity":"moderate"}
+{"id":"186445","cause":"track","planned":false,"direction":"north","loc_type":"at","loc1":"207 St","loc2":"","severity":"moderate"}
+{"id":"228372","cause":"fire_smoke_debris","planned":false,"direction":"north","loc_type":"near","loc1":"138 St-Grand Concourse","loc2":"","severity":"major"}
+{"id":"180158","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Grand Central-42 St","loc2":"","severity":"moderate"}
+{"id":"79603","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"Utica Av","loc2":"","severity":"moderate"}
+{"id":"182401","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"14 St-Union Sq","loc2":"","severity":"moderate"}
+{"id":"98373","cause":"police","planned":false,"direction":"north","loc_type":"near","loc1":"Cathedral Pkwy (110 St)","loc2":"","severity":"moderate"}
+{"id":"86863","cause":"person_on_track","planned":false,"direction":"north","loc_type":"at","loc1":"42 St-Port Authority Bus Terminal","loc2":"","severity":"moderate"}
+{"id":"7535","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Astoria - Ditmars Blvd","loc2":"Coney Island - Stillwell Av","severity":"minor"}
+{"id":"49184","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"23 St","loc2":"","severity":"moderate"}
+{"id":"157611","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"34 St-Penn Station","loc2":"","severity":"moderate"}
+{"id":"259776","cause":"fire_smoke_debris","planned":false,"direction":"south","loc_type":"at","loc1":"75 Av","loc2":"","severity":"moderate"}
+{"id":"13281","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"135 St","loc2":"","severity":"major"}
+{"id":"24478","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Jackson Hts-Roosevelt Av","loc2":"","severity":"moderate"}
+{"id":"87025","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"96 St","loc2":"","severity":"moderate"}
+{"id":"168177","cause":"planned_work","planned":true,"direction":"both","loc_type":"at","loc1":"Whitlock Av","loc2":"","severity":"moderate"}
+{"id":"52571","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"138 St-Grand Concourse","loc2":"","severity":"moderate"}
+{"id":"217079","cause":"fire_smoke_debris","planned":false,"direction":"north","loc_type":"at","loc1":"14 St","loc2":"","severity":"moderate"}
+{"id":"183723","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Hunts Point Av","loc2":"","severity":"moderate"}
+{"id":"146970","cause":"train_mechanical","planned":false,"direction":"both","loc_type":"at","loc1":"South Ferry","loc2":"","severity":"major"}
+{"id":"67445","cause":"fire_smoke_debris","planned":false,"direction":"north","loc_type":"near","loc1":"Marcy Av","loc2":"","severity":"moderate"}
+{"id":"30875","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Crown Hts-Utica Av","loc2":"","severity":"minor"}
+{"id":"112769","cause":"track","planned":false,"direction":"south","loc_type":"area","loc1":"Queens","loc2":"","severity":"moderate"}
+{"id":"73483","cause":"planned_work","planned":true,"direction":"north","loc_type":"near","loc1":"Bedford Park Blvd","loc2":"","severity":"moderate"}
+{"id":"231205","cause":"weather","planned":false,"direction":"both","loc_type":"none","loc1":"","loc2":"","severity":"suspension"}
+{"id":"144351","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"51 St","loc2":"","severity":"moderate"}
+{"id":"20193","cause":"other","planned":false,"direction":"north","loc_type":"at","loc1":"South Channel Bridge","loc2":"","severity":"minor"}
+{"id":"101373","cause":"other","planned":false,"direction":"both","loc_type":"at","loc1":"South Channel Bridge","loc2":"","severity":"moderate"}
+{"id":"145266","cause":"person_on_track","planned":false,"direction":"both","loc_type":"near","loc1":"168 St-Washington Hts","loc2":"","severity":"moderate"}
+{"id":"4228","cause":"signals","planned":false,"direction":"south","loc_type":"at","loc1":"59 St (Bklyn)","loc2":"","severity":"moderate"}
+{"id":"268040","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Grand Central-42 St","loc2":"","severity":"moderate"}
+{"id":"55894","cause":"track","planned":false,"direction":"north","loc_type":"at","loc1":"7 Av","loc2":"","severity":"moderate"}
+{"id":"267292","cause":"signals","planned":false,"direction":"north","loc_type":"at","loc1":"Queens Plaza","loc2":"","severity":"moderate"}
+{"id":"125802","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"area","loc1":"between Queens and Manhattan","loc2":"","severity":"moderate"}
+{"id":"233643","cause":"planned_work","planned":true,"direction":"south","loc_type":"near","loc1":"W 4 St-Wash Sq","loc2":"","severity":"moderate"}
+{"id":"229407","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Myrtle Av","loc2":"","severity":"moderate"}
+{"id":"10119","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Franklin Av","loc2":"Prospect Park","severity":"minor"}
+{"id":"246662","cause":"other","planned":false,"direction":"both","loc_type":"at","loc1":"South Channel Bridge","loc2":"","severity":"moderate"}
+{"id":"167255","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"96 St","loc2":"","severity":"moderate"}
+{"id":"53455","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"Grand Central-42 St","loc2":"","severity":"major"}
+{"id":"31283","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"59 St","loc2":"","severity":"minor"}
+{"id":"267961","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"215 St","loc2":"","severity":"moderate"}
+{"id":"104613","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"74 St-Broadway","loc2":"","severity":"moderate"}
+{"id":"68524","cause":"fire_smoke_debris","planned":false,"direction":"north","loc_type":"at","loc1":"Avenue U","loc2":"","severity":"moderate"}
+{"id":"249305","cause":"train_mechanical","planned":false,"direction":"unknown","loc_type":"at","loc1":"Eastchester-Dyre Av","loc2":"","severity":"moderate"}
+{"id":"171782","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"W 4 St-Wash Sq","loc2":"","severity":"moderate"}
+{"id":"185658","cause":"planned_work","planned":true,"direction":"both","loc_type":"near","loc1":"Lexington Av/59 St","loc2":"","severity":"major"}
+{"id":"82507","cause":"planned_work","planned":true,"direction":"north","loc_type":"segment","loc1":"34 St-Penn Station","loc2":"50 St","severity":"moderate"}
+{"id":"148766","cause":"planned_work","planned":true,"direction":"north","loc_type":"near","loc1":"34 St-Penn Station","loc2":"","severity":"moderate"}
+{"id":"44203","cause":"person_on_track","planned":false,"direction":"both","loc_type":"near","loc1":"135 St","loc2":"","severity":"major"}
+{"id":"179426","cause":"other","planned":false,"direction":"both","loc_type":"at","loc1":"South Channel Bridge","loc2":"","severity":"moderate"}
+{"id":"110717","cause":"signals","planned":false,"direction":"both","loc_type":"near","loc1":"Flatbush Av-Brooklyn College","loc2":"","severity":"major"}
+{"id":"19180","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"between","loc1":"Bowling Green","loc2":"Borough Hall","severity":"moderate"}
+{"id":"261330","cause":"brakes_activated","planned":false,"direction":"both","loc_type":"at","loc1":"Jamaica Center-Parsons/Archer","loc2":"","severity":"moderate"}
+{"id":"10970","cause":"signals","planned":false,"direction":"south","loc_type":"near","loc1":"14 St-Union Sq","loc2":"","severity":"moderate"}
+{"id":"266851","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"59 St-Columbus Circle","loc2":"","severity":"moderate"}
+{"id":"185998","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Beverley Rd","loc2":"","severity":"moderate"}
+{"id":"257431","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"63 Dr-Rego Park","loc2":"","severity":"moderate"}
+{"id":"236199","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"62 St","loc2":"","severity":"moderate"}
+{"id":"25854","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"Atlantic Av-Barclays Ctr","loc2":"","severity":"moderate"}
+{"id":"7271","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"President St","loc2":"","severity":"minor"}
+{"id":"146325","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"59 St-Columbus Circle","loc2":"","severity":"moderate"}
+{"id":"246133","cause":"signals","planned":false,"direction":"south","loc_type":"at","loc1":"145 St","loc2":"","severity":"moderate"}
+{"id":"6213","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"Church Av","loc2":"","severity":"moderate"}
+{"id":"237977","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Beach 67 St","loc2":"","severity":"moderate"}
+{"id":"224994","cause":"crew","planned":false,"direction":"unknown","loc_type":"segment","loc1":"St George","loc2":"Great Kills","severity":"moderate"}
+{"id":"37909","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"Mosholu Pkwy","loc2":"","severity":"major"}
+{"id":"257216","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Utica Av","loc2":"","severity":"moderate"}
+{"id":"276464","cause":"track","planned":false,"direction":"north","loc_type":"near","loc1":"Times Sq-42 St","loc2":"","severity":"moderate"}
+{"id":"100376","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"103 St-Corona Plaza","loc2":"","severity":"moderate"}
+{"id":"23522","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"135 St","loc2":"","severity":"moderate"}
+{"id":"107693","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"Marcy Av","loc2":"","severity":"moderate"}
+{"id":"42089","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"area","loc1":"Manhattan","loc2":"","severity":"moderate"}
+{"id":"41737","cause":"signals","planned":false,"direction":"north","loc_type":"at","loc1":"3 Av-138 St","loc2":"","severity":"moderate"}
+{"id":"57438","cause":"planned_work","planned":true,"direction":"both","loc_type":"segment","loc1":"3 Av","loc2":"Bedford Av","severity":"moderate"}
+{"id":"23798","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"at","loc1":"Coney Island-Stillwell Av","loc2":"","severity":"moderate"}
+{"id":"135973","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"at","loc1":"Brighton Beach","loc2":"","severity":"moderate"}
+{"id":"116834","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"21 St-Queensbridge","loc2":"","severity":"moderate"}
+{"id":"119975","cause":"crew","planned":false,"direction":"unknown","loc_type":"none","loc1":"","loc2":"","severity":"minor"}
+{"id":"7690","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Simpson St","loc2":"","severity":"minor"}
+{"id":"251909","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"14 St","loc2":"","severity":"moderate"}
+{"id":"66019","cause":"planned_work","planned":true,"direction":"north","loc_type":"near","loc1":"Brooklyn Bridge-City Hall","loc2":"","severity":"moderate"}
+{"id":"67569","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"near","loc1":"High St","loc2":"","severity":"moderate"}
+{"id":"132397","cause":"signals","planned":false,"direction":"south","loc_type":"near","loc1":"135 St","loc2":"","severity":"moderate"}
+{"id":"25075","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"4 Av-9 St","loc2":"","severity":"moderate"}
+{"id":"14104","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"Neck Rd","loc2":"","severity":"moderate"}
+{"id":"182915","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"72 St","loc2":"","severity":"moderate"}
+{"id":"88299","cause":"police","planned":false,"direction":"both","loc_type":"near","loc1":"157 St","loc2":"","severity":"major"}
+{"id":"7860","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"at","loc1":"72 St","loc2":"","severity":"moderate"}
+{"id":"173291","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Delancey St","loc2":"","severity":"moderate"}
+{"id":"158342","cause":"train_mechanical","planned":false,"direction":"unknown","loc_type":"at","loc1":"Harlem-148 St","loc2":"","severity":"moderate"}
+{"id":"180355","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"area","loc1":"Brooklyn","loc2":"","severity":"moderate"}
+{"id":"141044","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"182-183 Sts","loc2":"","severity":"moderate"}
+{"id":"61187","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"near","loc1":"86 St","loc2":"","severity":"moderate"}
+{"id":"102887","cause":"planned_work","planned":true,"direction":"south","loc_type":"near","loc1":"Broadway-Lafayette St","loc2":"","severity":"moderate"}
+{"id":"122731","cause":"fire_smoke_debris","planned":false,"direction":"south","loc_type":"at","loc1":"86 St","loc2":"","severity":"moderate"}
+{"id":"3444","cause":"signals","planned":false,"direction":"south","loc_type":"at","loc1":"Times Sq - 42 St","loc2":"","severity":"moderate"}
+{"id":"10951","cause":"signals","planned":false,"direction":"north","loc_type":"at","loc1":"Williamsburg bridge","loc2":"","severity":"moderate"}
+{"id":"47699","cause":"weather","planned":false,"direction":"both","loc_type":"area","loc1":"Brooklyn and Queens","loc2":"","severity":"major"}
+{"id":"148350","cause":"person_on_track","planned":false,"direction":"north","loc_type":"at","loc1":"Astor Pl","loc2":"","severity":"moderate"}
+{"id":"140480","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"Nevins St","loc2":"","severity":"moderate"}
+{"id":"96988","cause":"track","planned":false,"direction":"south","loc_type":"at","loc1":"3 Av","loc2":"","severity":"moderate"}
+{"id":"158687","cause":"fire_smoke_debris","planned":false,"direction":"south","loc_type":"at","loc1":"Manhattan Bridge","loc2":"","severity":"moderate"}
+{"id":"58054","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"Avenue X","loc2":"","severity":"moderate"}
+{"id":"180577","cause":"planned_work","planned":true,"direction":"both","loc_type":"segment","loc1":"34 St-Herald Sq","loc2":"161 St-Yankee Stadium","severity":"major"}
+{"id":"277331","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"Queens Plaza","loc2":"","severity":"moderate"}
+{"id":"126124","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Hoyt St","loc2":"","severity":"moderate"}
+{"id":"80123","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Bleecker St","loc2":"","severity":"moderate"}
+{"id":"230336","cause":"other","planned":false,"direction":"unknown","loc_type":"none","loc1":"","loc2":"","severity":"minor"}
+{"id":"33725","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"at","loc1":"Manhattan Bridge","loc2":"","severity":"moderate"}
+{"id":"238919","cause":"weather","planned":false,"direction":"both","loc_type":"none","loc1":"","loc2":"","severity":"suspension"}
+{"id":"159483","cause":"fire_smoke_debris","planned":false,"direction":"north","loc_type":"at","loc1":"Kings Hwy","loc2":"","severity":"moderate"}
+{"id":"58780","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"145 St","loc2":"","severity":"moderate"}
+{"id":"19242","cause":"planned_work","planned":true,"direction":"north","loc_type":"area","loc1":"Queens","loc2":"","severity":"minor"}
+{"id":"224158","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"Church Av","loc2":"","severity":"moderate"}
+{"id":"114029","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Jay St-MetroTech","loc2":"","severity":"moderate"}
+{"id":"271770","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Kings Hwy","loc2":"","severity":"moderate"}
+{"id":"228984","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"E 180 St","loc2":"","severity":"moderate"}
+{"id":"1822","cause":"fire_smoke_debris","planned":false,"direction":"north","loc_type":"at","loc1":"3 Av - 149 St","loc2":"","severity":"major"}
+{"id":"57406","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"Queensboro Plaza","loc2":"","severity":"moderate"}
+{"id":"157209","cause":"signals","planned":false,"direction":"north","loc_type":"near","loc1":"59 St-Columbus Circle","loc2":"","severity":"moderate"}
+{"id":"92513","cause":"planned_work","planned":true,"direction":"south","loc_type":"segment","loc1":"125 St","loc2":"59 St-Columbus Circle","severity":"moderate"}
+{"id":"27279","cause":"planned_work","planned":true,"direction":"south","loc_type":"segment","loc1":"59 St-Columbus Circle","loc2":"W 4 St-Wash Sq","severity":"moderate"}
+{"id":"152852","cause":"planned_work","planned":true,"direction":"south","loc_type":"segment","loc1":"Broadway Junction","loc2":"Myrtle Av","severity":"moderate"}
+{"id":"40939","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"E 149 St","loc2":"","severity":"moderate"}
+{"id":"57429","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"between","loc1":"Court St","loc2":"Jay St-MetroTech","severity":"major"}
+{"id":"130593","cause":"track","planned":false,"direction":"both","loc_type":"near","loc1":"86 St","loc2":"","severity":"major"}
+{"id":"44325","cause":"crew","planned":false,"direction":"unknown","loc_type":"none","loc1":"","loc2":"","severity":"suspension"}
+{"id":"24663","cause":"other","planned":false,"direction":"unknown","loc_type":"at","loc1":"Canal","loc2":"","severity":"minor"}
+{"id":"121431","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"near","loc1":"DeKalb Av","loc2":"","severity":"moderate"}
+{"id":"223544","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Sheepshead Bay","loc2":"","severity":"moderate"}
+{"id":"219603","cause":"signals","planned":false,"direction":"north","loc_type":"at","loc1":"W 4 St-Wash Sq","loc2":"","severity":"moderate"}
+{"id":"90856","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"Newkirk Plaza","loc2":"","severity":"moderate"}
+{"id":"131074","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"14 St-Union Sq","loc2":"","severity":"moderate"}
+{"id":"72435","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"Utica Av","loc2":"","severity":"moderate"}
+{"id":"55320","cause":"person_on_track","planned":false,"direction":"north","loc_type":"at","loc1":"W 4 St-Wash Sq","loc2":"","severity":"moderate"}
+{"id":"24953","cause":"signals","planned":false,"direction":"south","loc_type":"at","loc1":"Avenue U","loc2":"","severity":"moderate"}
+{"id":"67890","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Bedford Av","loc2":"","severity":"moderate"}
+{"id":"56758","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"14 St","loc2":"","severity":"moderate"}
+{"id":"94506","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"York St","loc2":"","severity":"moderate"}
+{"id":"137238","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"59 St-Columbus Circle","loc2":"","severity":"minor"}
+{"id":"9528","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"125 St","loc2":"","severity":"moderate"}
+{"id":"165239","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"169 St","loc2":"","severity":"moderate"}
+{"id":"264188","cause":"train_mechanical","planned":false,"direction":"both","loc_type":"at","loc1":"Forest Hills-71 Av","loc2":"","severity":"moderate"}
+{"id":"96329","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"none","loc1":"","loc2":"","severity":"minor"}
+{"id":"63774","cause":"person_on_track","planned":false,"direction":"south","loc_type":"at","loc1":"Parkchester","loc2":"","severity":"moderate"}
+{"id":"247847","cause":"signals","planned":false,"direction":"north","loc_type":"near","loc1":"Chambers St","loc2":"","severity":"moderate"}
+{"id":"101250","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"at","loc1":"Canal St","loc2":"","severity":"moderate"}
+{"id":"194849","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"near","loc1":"9 Av","loc2":"","severity":"moderate"}
+{"id":"223576","cause":"planned_work","planned":true,"direction":"south","loc_type":"near","loc1":"Times Sq-42 St","loc2":"","severity":"moderate"}
+{"id":"10562","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"Jackson Hts-Roosevelt Av","loc2":"","severity":"moderate"}
+{"id":"14826","cause":"signals","planned":false,"direction":"north","loc_type":"at","loc1":"Seneca Av","loc2":"","severity":"moderate"}
+{"id":"191180","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Grand Central-42 St","loc2":"","severity":"moderate"}
+{"id":"4084","cause":"signals","planned":false,"direction":"north","loc_type":"near","loc1":"Marcy Av","loc2":"","severity":"minor"}
+{"id":"74297","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Grand Army Plaza","loc2":"","severity":"moderate"}
+{"id":"24308","cause":"train_mechanical","planned":false,"direction":"both","loc_type":"at","loc1":"Grand St","loc2":"","severity":"major"}
+{"id":"167000","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Brook Av","loc2":"","severity":"moderate"}
+{"id":"245368","cause":"police","planned":false,"direction":"unknown","loc_type":"at","loc1":"Grand Central-42 St","loc2":"","severity":"minor"}
+{"id":"197725","cause":"signals","planned":false,"direction":"unknown","loc_type":"none","loc1":"","loc2":"","severity":"minor"}
+{"id":"97280","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Broadway Junction","loc2":"","severity":"moderate"}
+{"id":"195340","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"Hoyt-Schermerhorn Sts","loc2":"","severity":"moderate"}
+{"id":"211481","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"34 St-Penn Station","loc2":"","severity":"moderate"}
+{"id":"196289","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"42 St-Port Authority Bus Terminal","loc2":"","severity":"moderate"}
+{"id":"216766","cause":"fire_smoke_debris","planned":false,"direction":"both","loc_type":"at","loc1":"Lexington Av/59 St","loc2":"","severity":"suspension"}
+{"id":"54198","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Church Av","loc2":"","severity":"moderate"}
+{"id":"189880","cause":"power","planned":false,"direction":"both","loc_type":"between","loc1":"155 St","loc2":"181 St","severity":"moderate"}
+{"id":"54845","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"168 St","loc2":"","severity":"minor"}
+{"id":"131893","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"34 St-Herald Sq","loc2":"","severity":"moderate"}
+{"id":"134131","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"Canal St","loc2":"","severity":"moderate"}
+{"id":"4391","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Court Sq - 23 St","loc2":"Church Av","severity":"moderate"}
+{"id":"11593","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Jamaica Center-Parsons/Archer","loc2":"World Trade Center","severity":"minor"}
+{"id":"270154","cause":"planned_work","planned":true,"direction":"south","loc_type":"at","loc1":"51 St","loc2":"","severity":"moderate"}
+{"id":"7360","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Inwood-207 St","loc2":"Far Rockaway-Mott Av","severity":"minor"}
+{"id":"211914","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Elder Av","loc2":"","severity":"moderate"}
+{"id":"85826","cause":"fire_smoke_debris","planned":false,"direction":"south","loc_type":"at","loc1":"Astoria Blvd","loc2":"","severity":"moderate"}
+{"id":"4149","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Neck Rd","loc2":"","severity":"moderate"}
+{"id":"270161","cause":"signals","planned":false,"direction":"south","loc_type":"near","loc1":"Grand Central-42 St","loc2":"","severity":"moderate"}
+{"id":"5814","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Flushing - Main St","loc2":"34 St - Hudson Yds","severity":"minor"}
+{"id":"142410","cause":"planned_work","planned":true,"direction":"north","loc_type":"near","loc1":"Broadway-Lafayette St","loc2":"","severity":"moderate"}
+{"id":"185992","cause":"planned_work","planned":true,"direction":"north","loc_type":"near","loc1":"Liberty Av","loc2":"","severity":"moderate"}
+{"id":"26400","cause":"signals","planned":false,"direction":"unknown","loc_type":"near","loc1":"5 Av/59 St","loc2":"","severity":"moderate"}
+{"id":"267695","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"at","loc1":"Broadway-Lafayette St","loc2":"","severity":"moderate"}
+{"id":"81902","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"Atlantic Av-Barclays Ctr","loc2":"","severity":"moderate"}
+{"id":"218605","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"Fulton St","loc2":"","severity":"moderate"}
+{"id":"18640","cause":"track","planned":false,"direction":"north","loc_type":"at","loc1":"Broadway-Lafayette St","loc2":"","severity":"moderate"}
+{"id":"98979","cause":"police","planned":false,"direction":"unknown","loc_type":"at","loc1":"New Lots Av","loc2":"","severity":"minor"}
+{"id":"247831","cause":"track","planned":false,"direction":"south","loc_type":"near","loc1":"E 180 St","loc2":"","severity":"moderate"}
+{"id":"64283","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"Hoyt-Schermerhorn Sts","loc2":"","severity":"moderate"}
+{"id":"6964","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"Nassau Av","loc2":"","severity":"moderate"}
+{"id":"244191","cause":"planned_work","planned":true,"direction":"south","loc_type":"at","loc1":"Crown Heights-Utica Av","loc2":"","severity":"moderate"}
+{"id":"138504","cause":"police","planned":false,"direction":"south","loc_type":"at","loc1":"74 St-Broadway","loc2":"","severity":"moderate"}
+{"id":"171371","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"near","loc1":"47-50 Sts-Rockefeller Ctr","loc2":"","severity":"moderate"}
+{"id":"193959","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Stapleton","loc2":"Tompkinsville","severity":"minor"}
+{"id":"1056","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Jamaica Center - Parsons/Archer","loc2":"World Trade Center","severity":"moderate"}
+{"id":"96910","cause":"signals","planned":false,"direction":"north","loc_type":"near","loc1":"Whitlock Av","loc2":"","severity":"moderate"}
+{"id":"89886","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"125 St","loc2":"","severity":"moderate"}
+{"id":"30964","cause":"fire_smoke_debris","planned":false,"direction":"both","loc_type":"at","loc1":"53rd St tube","loc2":"","severity":"moderate"}
+{"id":"7356","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Jamaica - 179 St","loc2":"Church Av","severity":"minor"}
+{"id":"40354","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"near","loc1":"Spring St","loc2":"","severity":"moderate"}
+{"id":"7582","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"181 St","loc2":"","severity":"moderate"}
+{"id":"274520","cause":"signals","planned":false,"direction":"south","loc_type":"near","loc1":"36 St","loc2":"","severity":"moderate"}
+{"id":"6127","cause":"medical","planned":false,"direction":"north","loc_type":"at","loc1":"42 St-Bryant Pk","loc2":"","severity":"moderate"}
+{"id":"96906","cause":"train_mechanical","planned":false,"direction":"both","loc_type":"at","loc1":"8 Av","loc2":"","severity":"moderate"}
+{"id":"276444","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"at","loc1":"Aqueduct-N Conduit Av","loc2":"","severity":"moderate"}
+{"id":"82320","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Parsons Blvd","loc2":"","severity":"moderate"}
+{"id":"32013","cause":"signals","planned":false,"direction":"both","loc_type":"near","loc1":"Grand Central-42 St","loc2":"","severity":"major"}
+{"id":"6894","cause":"signals","planned":false,"direction":"north","loc_type":"at","loc1":"59 St (Bklyn)","loc2":"","severity":"moderate"}
+{"id":"185277","cause":"signals","planned":false,"direction":"both","loc_type":"near","loc1":"Hoyt-Schermerhorn Sts","loc2":"","severity":"moderate"}
+{"id":"208137","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Broadway Junction","loc2":"","severity":"moderate"}
+{"id":"235260","cause":"medical","planned":false,"direction":"unknown","loc_type":"at","loc1":"8 Av","loc2":"","severity":"moderate"}
+{"id":"243026","cause":"signals","planned":false,"direction":"both","loc_type":"near","loc1":"Hoyt-Schermerhorn Sts","loc2":"","severity":"moderate"}
+{"id":"160444","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"near","loc1":"W 4 St-Wash Sq","loc2":"","severity":"moderate"}
+{"id":"60550","cause":"medical","planned":false,"direction":"both","loc_type":"at","loc1":"Wakefield-241 St","loc2":"","severity":"major"}
+{"id":"190218","cause":"person_on_track","planned":false,"direction":"south","loc_type":"at","loc1":"116 St","loc2":"","severity":"moderate"}
+{"id":"132165","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"at","loc1":"Prospect Av","loc2":"","severity":"moderate"}
+{"id":"142690","cause":"signals","planned":false,"direction":"north","loc_type":"near","loc1":"Canal St","loc2":"","severity":"moderate"}
+{"id":"124731","cause":"signals","planned":false,"direction":"both","loc_type":"near","loc1":"Myrtle-Wyckoff Avs","loc2":"","severity":"major"}
+{"id":"11836","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"none","loc1":"","loc2":"","severity":"minor"}
+{"id":"59517","cause":"other","planned":false,"direction":"unknown","loc_type":"at","loc1":"191 St","loc2":"","severity":"minor"}
+{"id":"10940","cause":"planned_work","planned":true,"direction":"both","loc_type":"at","loc1":"219 St","loc2":"","severity":"minor"}
+{"id":"134633","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"Hoyt-Schermerhorn Sts","loc2":"","severity":"moderate"}
+{"id":"142096","cause":"medical","planned":false,"direction":"south","loc_type":"at","loc1":"Forest Hills-71 Av","loc2":"","severity":"minor"}
+{"id":"60627","cause":"planned_work","planned":true,"direction":"unknown","loc_type":"segment","loc1":"Bedford Av","loc2":"3 Av","severity":"minor"}
+{"id":"143108","cause":"fire_smoke_debris","planned":false,"direction":"south","loc_type":"at","loc1":"Marble Hill-225 St","loc2":"","severity":"moderate"}
+{"id":"60043","cause":"planned_work","planned":true,"direction":"south","loc_type":"none","loc1":"","loc2":"","severity":"minor"}
+{"id":"19698","cause":"track","planned":false,"direction":"unknown","loc_type":"at","loc1":"Steinway Tunnel","loc2":"","severity":"minor"}
+{"id":"22646","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"Bay 50 St","loc2":"","severity":"minor"}
+{"id":"243633","cause":"police","planned":false,"direction":"unknown","loc_type":"at","loc1":"59 St-Columbus Circle","loc2":"","severity":"minor"}
+{"id":"135026","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"at","loc1":"DeKalb Av","loc2":"","severity":"moderate"}
+{"id":"238238","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Myrtle-Wyckoff Avs","loc2":"","severity":"moderate"}
+{"id":"105481","cause":"train_mechanical","planned":false,"direction":"both","loc_type":"at","loc1":"Prospect Park","loc2":"","severity":"suspension"}
+{"id":"104003","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"at","loc1":"161 St","loc2":"","severity":"moderate"}
+{"id":"26444","cause":"brakes_activated","planned":false,"direction":"north","loc_type":"at","loc1":"Hoyt-Schermerhorn Sts","loc2":"","severity":"moderate"}
+{"id":"54109","cause":"train_mechanical","planned":false,"direction":"north","loc_type":"at","loc1":"47-50 Sts-Rockefeller Ctr","loc2":"","severity":"minor"}
+{"id":"165064","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"72 St","loc2":"","severity":"moderate"}
+{"id":"267218","cause":"fire_smoke_debris","planned":false,"direction":"north","loc_type":"at","loc1":"Times Sq-42 St","loc2":"","severity":"moderate"}
+{"id":"51096","cause":"signals","planned":false,"direction":"south","loc_type":"at","loc1":"215 St","loc2":"","severity":"moderate"}
+{"id":"47345","cause":"train_mechanical","planned":false,"direction":"unknown","loc_type":"at","loc1":"Whitehall St-South Ferry","loc2":"","severity":"moderate"}
+{"id":"20067","cause":"police","planned":false,"direction":"north","loc_type":"at","loc1":"46 St","loc2":"","severity":"moderate"}
+{"id":"105259","cause":"medical","planned":false,"direction":"both","loc_type":"at","loc1":"Pelham Bay Park","loc2":"","severity":"moderate"}
+{"id":"235649","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"at","loc1":"79 St","loc2":"","severity":"moderate"}
+{"id":"177107","cause":"planned_work","planned":true,"direction":"south","loc_type":"near","loc1":"City Hall","loc2":"","severity":"moderate"}
+{"id":"7478","cause":"track","planned":false,"direction":"south","loc_type":"at","loc1":"34 St-Herald Sq","loc2":"","severity":"moderate"}
+{"id":"102856","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"Grand Central-42 St","loc2":"","severity":"moderate"}
+{"id":"40875","cause":"brakes_activated","planned":false,"direction":"south","loc_type":"near","loc1":"Tremont Av","loc2":"","severity":"moderate"}
+{"id":"14320","cause":"signals","planned":false,"direction":"south","loc_type":"at","loc1":"Pelham Bay Park","loc2":"","severity":"moderate"}
+{"id":"27838","cause":"signals","planned":false,"direction":"both","loc_type":"at","loc1":"125 St","loc2":"","severity":"moderate"}
+{"id":"14229","cause":"train_mechanical","planned":false,"direction":"south","loc_type":"at","loc1":"34 St-Herald Sq","loc2":"","severity":"moderate"}
+{"id":"229339","cause":"signals","planned":false,"direction":"south","loc_type":"at","loc1":"59 St-Columbus Circle","loc2":"","severity":"moderate"}
+{"id":"186740","cause":"power","planned":false,"direction":"both","loc_type":"near","loc1":"59 St-Columbus Circle","loc2":"","severity":"suspension"}
+{"id":"136551","cause":"signals","planned":false,"direction":"north","loc_type":"near","loc1":"West Farms Sq-E Tremont Av","loc2":"","severity":"moderate"}
+{"id":"120407","cause":"planned_work","planned":true,"direction":"south","loc_type":"segment","loc1":"Avenue I","loc2":"Avenue P","severity":"moderate"}
+{"id":"218125","cause":"person_on_track","planned":false,"direction":"north","loc_type":"at","loc1":"14 St","loc2":"","severity":"moderate"}
+{"id":"10486","cause":"fire_smoke_debris","planned":false,"direction":"south","loc_type":"at","loc1":"Wall St","loc2":"","severity":"moderate"}
+{"id":"55601","cause":"other","planned":false,"direction":"north","loc_type":"at","loc1":"135 St","loc2":"","severity":"moderate"}
+{"id":"170851","cause":"signals","planned":false,"direction":"north","loc_type":"at","loc1":"Queens Plaza","loc2":"","severity":"moderate"}
+{"id":"198008","cause":"planned_work","planned":true,"direction":"south","loc_type":"near","loc1":"Franklin Av-Medgar Evers College","loc2":"","severity":"moderate"}
