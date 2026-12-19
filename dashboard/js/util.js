@@ -4,7 +4,11 @@ export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 const cache = new Map();
 export function load(name) {
-  if (!cache.has(name)) cache.set(name, fetch(`data/${name}`).then(r => { if (!r.ok) throw new Error(name); return r.json(); }));
+  if (!cache.has(name)) {
+    const get = (n) => fetch(`data/${name}`).then(r => { if (!r.ok) throw new Error(name); return r.json(); })
+      .catch(e => n > 0 ? new Promise(res => setTimeout(res, 400 * (4 - n))).then(() => get(n - 1)) : Promise.reject(e));
+    cache.set(name, get(3));
+  }
   return cache.get(name);
 }
 
@@ -47,7 +51,7 @@ export const isDark = () => {
 // sequential heat ramp amber -> vermilion -> crimson, t in [0,1]
 export function heat(t) {
   const stops = isDark()
-    ? [[92, 64, 14], [214, 146, 0], [240, 85, 42], [216, 38, 79]]
+    ? [[74, 52, 16], [201, 138, 0], [240, 85, 42], [216, 38, 79]]
     : [[255, 225, 166], [255, 176, 0], [242, 71, 28], [158, 11, 59]];
   t = Math.max(0, Math.min(1, t)) * (stops.length - 1);
   const i = Math.min(Math.floor(t), stops.length - 2), f = t - i;
@@ -78,7 +82,7 @@ export const CAUSE_COLOR = {
 export const CAUSE_LABEL = {
   signals: 'Signals & switches', train_mechanical: 'Train mechanical', brakes_activated: 'Brakes activated',
   police: 'Police activity', medical: 'Sick or injured rider', person_on_track: 'Person on tracks',
-  fire_smoke_debris: 'Fire, smoke & debris', track: 'Track defects', power: 'Power', crew: 'Crew shortage',
+  fire_smoke_debris: 'Fire, smoke & debris', track: 'Track work & defects', power: 'Power', crew: 'Crew shortage',
   weather: 'Weather', other: 'Other'
 };
 

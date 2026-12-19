@@ -98,7 +98,7 @@ export function askUI() {
     const used = [];
     const wrapped = tools().map(t => ({ ...t, execute: async (args) => { used.push(t.name); a.querySelector('.tools') && (a.querySelector('.tools').textContent = `Looking up: ${used.join(', ')}`); return t.execute(args || {}); } }));
     try {
-      const r = await s(history, { tools: wrapped, signal: ctl.signal, cache: false, modelTier: 'default',
+      const r = await s(history, { tools: wrapped, signal: ctl.signal, modelTier: 'default',
         onText: ({ text }) => { a.innerHTML = (used.length ? `<div class="tools">Used ${esc(used.join(', '))}</div>` : '') + esc(text); log.scrollTop = log.scrollHeight; } });
       a.innerHTML = (used.length ? `<div class="tools">Used ${esc(used.join(', '))}</div>` : '') + esc(r.text);
       history.push({ role: 'assistant', content: r.text });

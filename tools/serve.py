@@ -9,4 +9,8 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
         pass
 
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
-http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(NoCache, directory="dashboard")).serve_forever()
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 128
+    daemon_threads = True
+
+Server(("127.0.0.1", port), functools.partial(NoCache, directory="dashboard")).serve_forever()

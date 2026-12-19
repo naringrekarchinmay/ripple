@@ -1,0 +1,769 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T09:25:35+00:00",
+  "title": "Design System: Ripple",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "light-dark(#ffffff, #0f1417)",
+        "cssVar": "--paper",
+        "tonalRamp": [
+          "#404040",
+          "#737373",
+          "#a6a6a6",
+          "#d9d9d9",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper (dark)",
+        "canonical": "light-dark(#ffffff, #0f1417)",
+        "cssVar": "--paper",
+        "tonalRamp": [
+          "#040506",
+          "#07090a",
+          "#0a0d0f",
+          "#0d1114",
+          "#3f4345",
+          "#7b7e7f",
+          "#b7b8b9",
+          "#e2e3e3"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper Two",
+        "canonical": "light-dark(#f4f6f7, #161d21)",
+        "cssVar": "--paper-2",
+        "tonalRamp": [
+          "#3d3e3e",
+          "#6e6f6f",
+          "#9fa0a1",
+          "#cfd1d2",
+          "#f6f8f9",
+          "#f9fafb",
+          "#fcfcfd",
+          "#fefefe"
+        ]
+      },
+      "paper-2-dark": {
+        "role": "neutral",
+        "displayName": "Paper Two (dark)",
+        "canonical": "light-dark(#f4f6f7, #161d21)",
+        "cssVar": "--paper-2",
+        "tonalRamp": [
+          "#060708",
+          "#0a0d0f",
+          "#0e1315",
+          "#13191c",
+          "#454a4d",
+          "#7f8385",
+          "#b9bbbc",
+          "#e3e4e4"
+        ]
+      },
+      "water": {
+        "role": "neutral",
+        "displayName": "Slate Water",
+        "canonical": "light-dark(#d7e2e8, #1b2830)",
+        "cssVar": "--water",
+        "tonalRamp": [
+          "#36383a",
+          "#616668",
+          "#8c9397",
+          "#b7c0c5",
+          "#dfe8ed",
+          "#e9eff2",
+          "#f3f6f8",
+          "#fafcfc"
+        ]
+      },
+      "water-dark": {
+        "role": "neutral",
+        "displayName": "Slate Water (dark)",
+        "canonical": "light-dark(#d7e2e8, #1b2830)",
+        "cssVar": "--water",
+        "tonalRamp": [
+          "#070a0c",
+          "#0c1216",
+          "#121a1f",
+          "#172229",
+          "#495359",
+          "#82898d",
+          "#bbbec1",
+          "#e4e5e6"
+        ]
+      },
+      "coast": {
+        "role": "neutral",
+        "displayName": "Coastline",
+        "canonical": "light-dark(#b8c6ce, #2c3c45)",
+        "cssVar": "--coast",
+        "tonalRamp": [
+          "#2e3234",
+          "#53595d",
+          "#788186",
+          "#9ca8af",
+          "#c6d1d8",
+          "#d8e0e4",
+          "#eaeef0",
+          "#f6f8f9"
+        ]
+      },
+      "coast-dark": {
+        "role": "neutral",
+        "displayName": "Coastline (dark)",
+        "canonical": "light-dark(#b8c6ce, #2c3c45)",
+        "cssVar": "--coast",
+        "tonalRamp": [
+          "#0b0f11",
+          "#141b1f",
+          "#1d272d",
+          "#25333b",
+          "#56636a",
+          "#8b9499",
+          "#c0c4c7",
+          "#e6e8e9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "light-dark(#111418, #eef2f4)",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "#040506",
+          "#08090b",
+          "#0b0d10",
+          "#0e1114",
+          "#414346",
+          "#7c7e80",
+          "#b8b8ba",
+          "#e2e3e3"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "light-dark(#111418, #eef2f4)",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "#3c3c3d",
+          "#6b6d6e",
+          "#9b9d9f",
+          "#cacecf",
+          "#f1f5f6",
+          "#f6f8f9",
+          "#fafbfc",
+          "#fdfdfe"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Two",
+        "canonical": "light-dark(#3f464d, #c3ccd2)",
+        "cssVar": "--ink-2",
+        "tonalRamp": [
+          "#101213",
+          "#1c2023",
+          "#292e32",
+          "#363c41",
+          "#656b71",
+          "#95999d",
+          "#c5c8ca",
+          "#e8e9ea"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Ink Two (dark)",
+        "canonical": "light-dark(#3f464d, #c3ccd2)",
+        "cssVar": "--ink-2",
+        "tonalRamp": [
+          "#313334",
+          "#585c5e",
+          "#7f8588",
+          "#a6adb2",
+          "#cfd6db",
+          "#dee3e6",
+          "#edf0f2",
+          "#f8f9fa"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink Three",
+        "canonical": "light-dark(#5f676f, #94a0a8)",
+        "cssVar": "--ink-3",
+        "tonalRamp": [
+          "#181a1c",
+          "#2b2e32",
+          "#3e4348",
+          "#51585e",
+          "#7f858c",
+          "#a7abb0",
+          "#cfd1d4",
+          "#ecedee"
+        ]
+      },
+      "ink-3-dark": {
+        "role": "neutral",
+        "displayName": "Ink Three (dark)",
+        "canonical": "light-dark(#5f676f, #94a0a8)",
+        "cssVar": "--ink-3",
+        "tonalRamp": [
+          "#25282a",
+          "#43484c",
+          "#60686d",
+          "#7e888f",
+          "#a9b3b9",
+          "#c4cbcf",
+          "#dfe2e5",
+          "#f2f4f5"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "light-dark(#dde2e5, #26323a)",
+        "cssVar": "--rule",
+        "tonalRamp": [
+          "#373839",
+          "#636667",
+          "#909395",
+          "#bcc0c3",
+          "#e4e8ea",
+          "#eceff1",
+          "#f5f6f7",
+          "#fbfcfc"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule (dark)",
+        "canonical": "light-dark(#dde2e5, #26323a)",
+        "cssVar": "--rule",
+        "tonalRamp": [
+          "#0a0c0e",
+          "#11161a",
+          "#192026",
+          "#202a31",
+          "#515b61",
+          "#888e93",
+          "#bec2c4",
+          "#e5e6e7"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Rule Two",
+        "canonical": "light-dark(#eef1f3, #1c252b)",
+        "cssVar": "--rule-2",
+        "tonalRamp": [
+          "#3c3c3d",
+          "#6b6c6d",
+          "#9b9d9e",
+          "#cacdcf",
+          "#f1f4f5",
+          "#f6f7f8",
+          "#fafbfb",
+          "#fdfdfe"
+        ]
+      },
+      "rule-2-dark": {
+        "role": "neutral",
+        "displayName": "Rule Two (dark)",
+        "canonical": "light-dark(#eef1f3, #1c252b)",
+        "cssVar": "--rule-2",
+        "tonalRamp": [
+          "#07090b",
+          "#0d1113",
+          "#12181c",
+          "#181f25",
+          "#495155",
+          "#82878a",
+          "#bbbebf",
+          "#e4e5e6"
+        ]
+      },
+      "vermilion": {
+        "role": "primary",
+        "displayName": "Vermilion",
+        "canonical": "light-dark(#e2401a, #ff5a32)",
+        "cssVar": "--verm",
+        "tonalRamp": [
+          "#381006",
+          "#661d0c",
+          "#932a11",
+          "#c03616",
+          "#e86648",
+          "#ef9681",
+          "#f6c6ba",
+          "#fce8e4"
+        ]
+      },
+      "vermilion-dark": {
+        "role": "primary",
+        "displayName": "Vermilion (dark)",
+        "canonical": "light-dark(#e2401a, #ff5a32)",
+        "cssVar": "--verm",
+        "tonalRamp": [
+          "#40160c",
+          "#732816",
+          "#a63a20",
+          "#d94c2a",
+          "#ff7b5b",
+          "#ffa48e",
+          "#ffcec2",
+          "#ffebe6"
+        ]
+      },
+      "heat-1": {
+        "role": "secondary",
+        "displayName": "Pale Amber",
+        "canonical": "light-dark(#ffe1a6, #4a3410)",
+        "cssVar": "--heat-1",
+        "tonalRamp": [
+          "#ffe1a6",
+          "#ffc853",
+          "#ffb000",
+          "#f97c0e",
+          "#f2471c",
+          "#c82a2c",
+          "#9e0b3b",
+          "#6f0829"
+        ],
+        "note": "Map and grid interpolate four stops in js/util.js heat(t): light rgb(255,225,166) rgb(255,176,0) rgb(242,71,28) rgb(158,11,59); dark rgb(92,64,14) rgb(214,146,0) rgb(240,85,42) rgb(216,38,79)."
+      },
+      "heat-1-dark": {
+        "role": "secondary",
+        "displayName": "Pale Amber (dark)",
+        "canonical": "light-dark(#ffe1a6, #4a3410)",
+        "cssVar": "--heat-1",
+        "tonalRamp": [
+          "#120d04",
+          "#211707",
+          "#30220a",
+          "#3f2c0e",
+          "#6e5d40",
+          "#9b8f7c",
+          "#c9c2b7",
+          "#e9e7e2"
+        ]
+      },
+      "heat-2": {
+        "role": "secondary",
+        "displayName": "Signal Amber",
+        "canonical": "light-dark(#ffb000, #c98a00)",
+        "cssVar": "--heat-2",
+        "tonalRamp": [
+          "#ffe1a6",
+          "#ffc853",
+          "#ffb000",
+          "#f97c0e",
+          "#f2471c",
+          "#c82a2c",
+          "#9e0b3b",
+          "#6f0829"
+        ],
+        "note": "Map and grid interpolate four stops in js/util.js heat(t): light rgb(255,225,166) rgb(255,176,0) rgb(242,71,28) rgb(158,11,59); dark rgb(92,64,14) rgb(214,146,0) rgb(240,85,42) rgb(216,38,79)."
+      },
+      "heat-2-dark": {
+        "role": "secondary",
+        "displayName": "Signal Amber (dark)",
+        "canonical": "light-dark(#ffb000, #c98a00)",
+        "cssVar": "--heat-2",
+        "tonalRamp": [
+          "#322200",
+          "#5a3e00",
+          "#835a00",
+          "#ab7500",
+          "#d4a133",
+          "#e1bf73",
+          "#efdcb2",
+          "#f9f1e0"
+        ]
+      },
+      "heat-3": {
+        "role": "secondary",
+        "displayName": "Hot Vermilion",
+        "canonical": "light-dark(#f2471c, #f0552a)",
+        "cssVar": "--heat-3",
+        "tonalRamp": [
+          "#ffe1a6",
+          "#ffc853",
+          "#ffb000",
+          "#f97c0e",
+          "#f2471c",
+          "#c82a2c",
+          "#9e0b3b",
+          "#6f0829"
+        ],
+        "note": "Map and grid interpolate four stops in js/util.js heat(t): light rgb(255,225,166) rgb(255,176,0) rgb(242,71,28) rgb(158,11,59); dark rgb(92,64,14) rgb(214,146,0) rgb(240,85,42) rgb(216,38,79)."
+      },
+      "heat-3-dark": {
+        "role": "secondary",
+        "displayName": "Hot Vermilion (dark)",
+        "canonical": "light-dark(#f2471c, #f0552a)",
+        "cssVar": "--heat-3",
+        "tonalRamp": [
+          "#3c150a",
+          "#6c2613",
+          "#9c371b",
+          "#cc4824",
+          "#f37755",
+          "#f7a28a",
+          "#faccbf",
+          "#fdebe5"
+        ]
+      },
+      "heat-4": {
+        "role": "secondary",
+        "displayName": "Deep Crimson",
+        "canonical": "light-dark(#9e0b3b, #d8264f)",
+        "cssVar": "--heat-4",
+        "tonalRamp": [
+          "#ffe1a6",
+          "#ffc853",
+          "#ffb000",
+          "#f97c0e",
+          "#f2471c",
+          "#c82a2c",
+          "#9e0b3b",
+          "#6f0829"
+        ],
+        "note": "Map and grid interpolate four stops in js/util.js heat(t): light rgb(255,225,166) rgb(255,176,0) rgb(242,71,28) rgb(158,11,59); dark rgb(92,64,14) rgb(214,146,0) rgb(240,85,42) rgb(216,38,79)."
+      },
+      "heat-4-dark": {
+        "role": "secondary",
+        "displayName": "Deep Crimson (dark)",
+        "canonical": "light-dark(#9e0b3b, #d8264f)",
+        "cssVar": "--heat-4",
+        "tonalRamp": [
+          "#360a14",
+          "#611124",
+          "#8c1933",
+          "#b82043",
+          "#e05172",
+          "#ea889e",
+          "#f3beca",
+          "#fae5ea"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Live Green",
+        "canonical": "light-dark(#1d6b4f, #5fd3a6)",
+        "cssVar": "--ok",
+        "tonalRamp": [
+          "#071b14",
+          "#0d3024",
+          "#134633",
+          "#195b43",
+          "#4a8972",
+          "#83ae9e",
+          "#bbd3ca",
+          "#e4edea"
+        ]
+      },
+      "ok-dark": {
+        "role": "tertiary",
+        "displayName": "Live Green (dark)",
+        "canonical": "light-dark(#1d6b4f, #5fd3a6)",
+        "cssVar": "--ok",
+        "tonalRamp": [
+          "#18352a",
+          "#2b5f4b",
+          "#3e896c",
+          "#51b38d",
+          "#7fdcb8",
+          "#a7e7ce",
+          "#cff2e4",
+          "#ecfaf4"
+        ]
+      },
+      "focus": {
+        "role": "tertiary",
+        "displayName": "Focus Blue",
+        "canonical": "light-dark(#1f3fbf, #8ea6ff)",
+        "cssVar": "--focus",
+        "tonalRamp": [
+          "#081030",
+          "#0e1c56",
+          "#14297c",
+          "#1a36a2",
+          "#4c65cc",
+          "#8495dc",
+          "#bcc5ec",
+          "#e4e8f7"
+        ]
+      },
+      "focus-dark": {
+        "role": "tertiary",
+        "displayName": "Focus Blue (dark)",
+        "canonical": "light-dark(#1f3fbf, #8ea6ff)",
+        "cssVar": "--focus",
+        "tonalRamp": [
+          "#242a40",
+          "#404b73",
+          "#5c6ca6",
+          "#798dd9",
+          "#a5b8ff",
+          "#c1ceff",
+          "#dde4ff",
+          "#f1f4ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "billboard": {
+        "displayName": "Billboard",
+        "purpose": "One headline number per major section at most, in vermilion."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero finding only; em is upright vermilion."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Each section's finding, as a sentence, max 22ch."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Hero figure strip; model cards use 900 at clamp(30px, 3.2vw, 42px); tool results 22px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Chart and panel titles describing what is plotted."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI and short copy; tabular numerals."
+      },
+      "narrative": {
+        "displayName": "Narrative",
+        "purpose": "Section ledes (ink-2, max 62ch) and the AI brief (1.6 line height). Never figures or controls."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Chart notes, captions, chips, tooltips, in ink-3."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chart text, legend, table heads (600), borough names (600, 11px, +0.02em)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tool-lift",
+        "value": "0 10px 30px -12px rgb(17 20 24 / .28)",
+        "purpose": "The triage card only: the hero's primary tool."
+      },
+      {
+        "name": "live-halo",
+        "value": "0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent)",
+        "purpose": "Live-AI status dot."
+      },
+      {
+        "name": "map-label-halo",
+        "value": "text-shadow: 0 0 2px var(--land), 0 0 4px var(--land), 0 0 7px var(--land)",
+        "purpose": "Callouts and borough names lifted off the map."
+      },
+      {
+        "name": "overlay-glass",
+        "value": "background: color-mix(in srgb, var(--paper) 88-95%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--coast)",
+        "purpose": "Anything floating over the map; the sticky nav uses 94% and blur(8px) with a rule border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-long-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "The single easing for reveals, results and bar growth."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity + translateY(18px), 0.8s",
+        "purpose": "Section blocks entering the viewport."
+      },
+      {
+        "name": "rise",
+        "value": "opacity + translateY(8px), 0.5s",
+        "purpose": "Triage result appearing."
+      },
+      {
+        "name": "bar-grow",
+        "value": "transform scaleX / width, 0.8-0.9s",
+        "purpose": "Ranked bars and the percentile bar."
+      },
+      {
+        "name": "tip-fade",
+        "value": "opacity 0.12s",
+        "purpose": "Tooltip."
+      },
+      {
+        "name": "map-day",
+        "value": "~96 s per simulated day; trails 600 s; ripple rings period 40 s sim time, two per hot station",
+        "purpose": "Hero map autoplay; reduced motion disables autoplay and drift."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "980px",
+        "purpose": "Heads, grids, replay and model cards go single-column."
+      },
+      {
+        "name": "mobile",
+        "value": "760px",
+        "purpose": "Hero stacks; map unrotated, callouts hidden."
+      },
+      {
+        "name": "small",
+        "value": "600px",
+        "purpose": "Smaller table and figure type."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one decisive action (Size it): ink, turns vermilion on hover.",
+      "html": "<button class=\"ds-go\">Size it</button>",
+      "css": ".ds-go{background:var(--ink,#111418);color:var(--paper,#fff);border:0;border-radius:6px;padding:0 18px;min-height:44px;font:700 16px 'Libre Franklin',sans-serif;cursor:pointer}.ds-go:hover{background:var(--verm,#e2401a);color:#fff}.ds-go:focus-visible{outline:2.5px solid var(--focus,#1f3fbf);outline-offset:2px}.ds-go[disabled]{opacity:.55;cursor:progress}"
+    },
+    {
+      "name": "Play Button",
+      "kind": "button",
+      "refersTo": "button-play",
+      "description": "Ink circle that plays a day or a replay.",
+      "html": "<button class=\"ds-play\" aria-label=\"Play\"><svg viewBox=\"0 0 14 14\" width=\"14\" height=\"14\"><path d=\"M3 1.5v11l9-5.5z\" fill=\"currentColor\"/></svg></button>",
+      "css": ".ds-play{width:40px;height:40px;border-radius:50%;border:0;background:var(--ink,#111418);color:var(--paper,#fff);display:grid;place-items:center;cursor:pointer}.ds-play:focus-visible{outline:2.5px solid var(--focus,#1f3fbf);outline-offset:2px}"
+    },
+    {
+      "name": "Example Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill for examples and suggested questions.",
+      "html": "<button class=\"ds-chip\">Signal, rush hour</button>",
+      "css": ".ds-chip{border:1px solid var(--rule,#dde2e5);background:var(--paper,#fff);border-radius:999px;padding:7px 12px;min-height:36px;font:13px 'Libre Franklin',sans-serif;color:var(--ink-2,#3f464d);cursor:pointer}.ds-chip:hover{border-color:var(--ink-3,#5f676f);color:var(--ink,#111418)}.ds-chip:focus-visible{outline:2.5px solid var(--focus,#1f3fbf);outline-offset:2px}"
+    },
+    {
+      "name": "Alert Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Paper-2 well that brightens on focus.",
+      "html": "<textarea class=\"ds-field\" rows=\"2\" placeholder=\"Paste a service alert\"></textarea>",
+      "css": ".ds-field{width:100%;border:1px solid var(--rule,#dde2e5);border-radius:6px;padding:10px 12px;font:16px/1.4 'Libre Franklin',sans-serif;background:var(--paper-2,#f4f6f7);color:var(--ink,#111418);resize:vertical}.ds-field:focus{outline:2px solid var(--focus,#1f3fbf);outline-offset:0;background:var(--paper,#fff)}"
+    },
+    {
+      "name": "Section Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky translucent bar with ink-2 links; active takes paper-2.",
+      "html": "<nav class=\"ds-nav\"><b>Ripple</b><a href=\"#\" class=\"on\">Causes</a><a href=\"#\">Where &amp; when</a><a href=\"#\">Replay</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;align-items:center;height:52px;padding:0 16px;background:color-mix(in srgb,var(--paper,#fff) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule,#dde2e5);font-family:'Libre Franklin',sans-serif}.ds-nav b{font-weight:900;font-size:17px;letter-spacing:-.03em;margin-right:14px}.ds-nav a{text-decoration:none;font-size:14px;color:var(--ink-2,#3f464d);padding:8px 10px;border-radius:6px}.ds-nav a:hover,.ds-nav a.on{color:var(--ink,#111418);background:var(--paper-2,#f4f6f7)}"
+    },
+    {
+      "name": "Figure Strip",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Ruled figures under a 2px ink rule; never boxed cards.",
+      "html": "<div class=\"ds-figs\"><div><b>7.0M</b><span>rider-hours lost, est. · <i>+11%</i> vs 2025</span></div><div><b>57%</b><span>from the worst 10% of disruptions</span></div><div><b>156M</b><span>rider trips on a disrupted line</span></div></div>",
+      "css": ".ds-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink,#111418);font-family:'Libre Franklin',sans-serif;font-variant-numeric:tabular-nums}.ds-figs>div{padding:10px 12px 0 0}.ds-figs>div+div{padding-left:12px;border-left:1px solid var(--coast,#b8c6ce)}.ds-figs b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--ink,#111418)}.ds-figs span{display:block;font-size:13px;line-height:1.35;color:var(--ink-2,#3f464d);margin-top:4px}.ds-figs i{font-style:normal;font-weight:700;color:var(--verm,#e2401a)}"
+    },
+    {
+      "name": "Heat Legend",
+      "kind": "custom",
+      "refersTo": "map-overlay",
+      "description": "Translucent map overlay carrying the four-stop rider-hours ramp.",
+      "html": "<div class=\"ds-legend\"><div><b>Rider-hours lost by segment</b>, at the selected hour</div><div class=\"ds-ramp\"></div><div class=\"ds-ends\"><span>fewer</span><span>more</span></div></div>",
+      "css": ".ds-legend{font:12px 'Libre Franklin',sans-serif;color:var(--ink-2,#3f464d);background:color-mix(in srgb,var(--paper,#fff) 88%,transparent);border:1px solid var(--coast,#b8c6ce);border-radius:8px;padding:8px 10px;max-width:240px}.ds-legend b{color:var(--ink,#111418)}.ds-ramp{height:8px;border-radius:4px;margin:6px 0 3px;background:linear-gradient(90deg,var(--heat-1,#ffe1a6),var(--heat-2,#ffb000),var(--heat-3,#f2471c),var(--heat-4,#9e0b3b))}.ds-ends{display:flex;justify-content:space-between}"
+    },
+    {
+      "name": "Ranked Row",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Bullet, labelled bar on a rule-2 track, right-aligned value; finding row in vermilion.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-bullet\" style=\"background:#009952\">4</span><div class=\"ds-bar\"><i style=\"transform:scaleX(.8);background:var(--verm,#e2401a)\"></i><u>Lexington Av express</u></div><span class=\"ds-v\">1,284</span></div><div class=\"ds-row\"><span class=\"ds-bullet\" style=\"background:#0062CF\">A</span><div class=\"ds-bar\"><i style=\"transform:scaleX(.55)\"></i><u>8 Av express</u></div><span class=\"ds-v\">902</span></div>",
+      "css": ".ds-row{display:grid;grid-template-columns:34px minmax(0,1fr) 76px;gap:10px;align-items:center;font:14px 'Libre Franklin',sans-serif;font-variant-numeric:tabular-nums;margin-bottom:6px;color:var(--ink,#111418)}.ds-bar{height:22px;background:var(--rule-2,#eef1f3);border-radius:3px;position:relative;overflow:hidden}.ds-bar i{position:absolute;inset:0;background:var(--heat-3,#f2471c);border-radius:3px;transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1)}.ds-bar u{position:absolute;left:8px;top:50%;transform:translateY(-50%);text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}.ds-v{text-align:right;font-weight:700}.ds-bullet{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:13px;color:#fff}"
+    },
+    {
+      "name": "Tooltip",
+      "kind": "custom",
+      "refersTo": "tooltip",
+      "description": "Ink tooltip for charts and the map.",
+      "html": "<div class=\"ds-tip\"><b>12.4k rider-hours</b>4 line segment, disruptions starting 8 am</div>",
+      "css": ".ds-tip{display:inline-block;background:var(--ink,#111418);color:var(--paper,#fff);font:13px/1.4 'Libre Franklin',sans-serif;padding:8px 10px;border-radius:6px;max-width:280px}.ds-tip b{display:block}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Front-Page Investigation",
+    "overview": "Ripple reads like a newspaper's data desk took one question seriously: what does a disruption cost the people on the train. The ground is paper-white, the type is ink, and New York is drawn precisely as white land on cool slate water. One data colour family, amber into vermilion into crimson, carries lost time and nothing else. Every other mark is ink or a grey of ink, so the heat is always the loudest thing on the page.\n\nDensity is editorial rather than administrative. Each section opens on one finding set as a headline (and, where it earns it, a billboard figure), then gives ranked evidence and a working tool. Structure comes from hairline rules and a heavy ink top rule over figure strips, not from cards. Annotations are written directly on the graphics: callouts with leader lines on the map, labels on the bars, the chart's own words in its own space.\n\nA dark rendition of the same palette follows the viewer's theme. Light is primary because the work is shown on a lit meeting-room screen. Every colour token is a `light-dark()` pair, so the two themes are one system, not two.",
+    "keyCharacteristics": [
+      "Paper-white ground, ink #111418 text, slate water, white land.",
+      "One heat ramp for lost time (amber, vermilion, crimson), as thick translucent strokes and ripple rings.",
+      "Vermilion marks the finding; everything not the finding is ink-2 or ink-3.",
+      "Libre Franklin at heavy weights for headlines, figures and UI; Source Serif 4 only for narrative prose.",
+      "Tabular numerals everywhere; hairline rules for structure.",
+      "Subway route colours appear only as thin line strokes and lettered bullets, as functional line identity."
+    ],
+    "rules": [
+      {
+        "name": "The One Heat Rule",
+        "body": "The amber-vermilion-crimson ramp means rider-hours lost and nothing else. No other quantity, category or decoration may use it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Vermilion Verdict Rule",
+        "body": "In any chart, exactly one series is the finding and it is vermilion; every other series is ink-2 or ink-3. If two things are vermilion, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Route Colour Is Identity Rule",
+        "body": "Route colours appear only as thin network strokes (1.6px on the hero map at alpha 230 light / 200 dark) and as lettered bullets. They never encode data. In replay, the affected routes stay coloured at 2px and the rest dim to near-transparent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "If it is a number, a control, a label or a headline, it is Franklin. If it is a paragraph that explains, it is Source Serif 4. Serif never sets a figure or a button.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "The body runs `tabular-nums`; figures align in every strip, table and ranking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Content on paper never casts a shadow. Lift is reserved for things that float over the map, and a shadow for the one primary tool.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** state each section's finding as a full-sentence headline (800, clamp(30px, 3.6vw, 46px)) before any chart.",
+      "**Do** colour exactly one series vermilion per chart and set the rest in ink-2 / ink-3.",
+      "**Do** draw lost time with the four-stop heat ramp, as thick translucent strokes whose width also scales with value.",
+      "**Do** write annotations directly on the graphic, with a 1px ink leader and a land-coloured halo.",
+      "**Do** open figure strips with a 2px ink rule and divide columns with 1px rules.",
+      "**Do** give every colour a `light-dark()` pair and resolve it at draw time for canvas and WebGL layers.",
+      "**Do** show the route letter in every route bullet; use ink text on the yellow and grey lines."
+    ],
+    "donts": [
+      "**Don't** use the heat ramp for anything other than rider-hours lost.",
+      "**Don't** use route colours to encode data or as decoration; they are line identity only.",
+      "**Don't** box figures in equal KPI cards on a grey ground; figures sit in ruled strips on paper.",
+      "**Don't** set figures, labels or controls in Source Serif 4.",
+      "**Don't** add shadows to content on paper; the triage card is the only shadowed surface.",
+      "**Don't** use any MTA logo, wordmark or official visual identity."
+    ]
+  }
+}

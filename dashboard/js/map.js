@@ -58,7 +58,7 @@ export async function heroMap(opts) {
   function fit() {
     const w = el.clientWidth || 1200, h = el.clientHeight || 800;
     const narrow = w < 760;
-    const copy = narrow ? 0 : Math.min(560, w * 0.44);
+    const copy = narrow ? 0 : Math.min(620, w * 0.44);
     // fit the rotated city into the area right of the copy: fit an unrotated box, then shift the centre right
     const avail = w - copy;
     const vp = new D.WebMercatorViewport({ width: Math.max(avail, 300), height: h }).fitBounds(BOUNDS, { padding: { left: 20, right: 20, top: narrow ? 10 : 30, bottom: narrow ? 10 : 100 } });

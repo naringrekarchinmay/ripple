@@ -50,7 +50,15 @@ def main(col="rider_hours_raw", src="event_impacts_raw.parquet", write=True):
                    e=(df.excess_h / df.pax) - (df.excess_h / df.pax).groupby(df.line).transform("mean"),
                    o2=(df.ours / df.pax) - (df.ours / df.pax).groupby(df.line).transform("mean"))
     within = np.corrcoef(dm.o2, dm.e)[0, 1]
-    out = {"coef_ours": float(beta[-1]), "r2_baseline": float(r2b), "r2_with_ripple": float(r2f),
+    def fe(d, a, b):
+        x, y = d[a].copy(), d[b].copy()
+        for _ in range(10):
+            for k in ("line", "month"):
+                x = x - x.groupby(d[k]).transform("mean"); y = y - y.groupby(d[k]).transform("mean")
+        return float(np.corrcoef(x, y)[0, 1])
+    d23 = dm[(dm.month >= "2023-01-01") & (dm.pax > 1e5)].assign(op=lambda t: t.ours / t.pax, ep=lambda t: t.excess_h / t.pax)
+    strict = fe(d23, "op", "ep")
+    out = {"corr_two_way_2023": strict, "n_two_way_2023": int(len(d23)), "coef_ours": float(beta[-1]), "r2_baseline": float(r2b), "r2_with_ripple": float(r2f),
            "corr_raw": float(corr), "corr_within_line_per_rider": float(within), "n_line_months": int(len(df))}
     print(json.dumps(out, indent=1))
     if write:

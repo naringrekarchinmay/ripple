@@ -173,7 +173,7 @@ def forecast_out(cxw, u, E=None):
         if len(rows) < 60:
             rows.append({"sid": r.sid, "name": cxw.loc[r.sid, "name"] if r.sid in cxw.index else r.sid, "d": f"{r.date:%Y-%m-%d}",
                          "y": r0(r.y), "p": r0(r.pred), "pct": round(float(r.pct), 3), "local": round(float(r.local), 3),
-                         "kind": kind, "inc": {"cause": "Likely planned closure", "h": "Recurring weekend shortfall at this station, the pattern of planned weekend work, which does not appear in the alerts dataset."} if kind == "recurring_weekend" else None if not best else {"cause": "Planned work" if kind == "planned" else CAUSE_LABEL.get(best[2], best[2]),
+                         "kind": kind, "inc": {"cause": "Likely planned closure", "h": "Recurring weekend shortfall at this station, the usual pattern of a planned weekend closure."} if kind == "recurring_weekend" else None if not best else {"cause": "Planned work" if kind == "planned" else CAUSE_LABEL.get(best[2], best[2]),
                                                                        "h": (best[4] or "")[:170]}})
     tot = max(sum(counts.values()), 1)
     explained = {k: round(v / tot, 3) for k, v in counts.items()}

@@ -192,7 +192,7 @@ export function trust(v, s) {
   });
   const c = v.calibration;
   const items = [
-    [c.corr_within_line_per_rider.toFixed(2), 'Month-to-month correlation within each line', `Per rider, after removing each line's average: when Ripple sees a bad month on a line, MTA's fare-card measure usually does too (${fmt(c.n_line_months)} line-months, June 2020 – November 2026).`],
+    [c.corr_two_way_2023.toFixed(2), 'Month-to-month correlation, line by line', `Per rider, with each line's average and each month's citywide swing removed: when Ripple sees an unusually bad month on a line, the MTA's fare-card measure tends to as well (${fmt(c.n_two_way_2023)} line-months, 2023–2026).`],
     [`${c.r2_baseline.toFixed(3)} → ${c.r2_with_ripple.toFixed(3)}`, 'Variance in MTA excess time explained', 'Adding Ripple to a model of line size and ridership explains more of the MTA measure. The fitted slope suggests our delay assumptions, if anything, run low.'],
     [`≈ 1/${Math.round(ratio)}`, 'Ripple total vs MTA total excess time', 'Intended. The MTA measure includes all extra time against the schedule: crowding, slow zones, dwell and planned work. Ripple counts only time traced to logged, unplanned disruptions.'],
   ];

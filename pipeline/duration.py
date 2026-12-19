@@ -25,7 +25,7 @@ TEXT_FLAGS = {"txt_both": "both directions", "txt_resumed": "resumed", "txt_afte
 
 def features(df):
     X = pd.DataFrame(index=df.index)
-    X["cause"] = df.cause.map({c: i for i, c in enumerate(CAUSES)}).fillna(len(CAUSES)).astype(int)
+    X["cause"] = (df.cause_first if "cause_first" in df else df.cause).map({c: i for i, c in enumerate(CAUSES)}).fillna(len(CAUSES)).astype(int)
     X["severity"] = df.severity.map({c: i for i, c in enumerate(SEVS)}).fillna(1).astype(int)
     st = df.first_status.fillna("")
     for s in STATUS:

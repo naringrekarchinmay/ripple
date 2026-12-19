@@ -12,8 +12,7 @@
   --rule-2: light-dark(#eef1f3, #1c252b);
   --amber: #ffb000;
   --verm: light-dark(#e2401a, #ff5a32);
-  --crim: light-dark(#9e0b3b, #ff4f7e);
-  --heat-1: light-dark(#ffe1a6, #4a3410);
+    --heat-1: light-dark(#ffe1a6, #4a3410);
   --heat-2: light-dark(#ffb000, #c98a00);
   --heat-3: light-dark(#f2471c, #f0552a);
   --heat-4: light-dark(#9e0b3b, #d8264f);
@@ -54,7 +53,7 @@ button, input, textarea, select { font: inherit; color: inherit }
 #heroMap { position: absolute; inset: 0; z-index: 0 }
 #heroMap canvas { outline: none }
 .hero-copy {
-  position: relative; z-index: 2; width: min(560px, 44vw); padding: 26px var(--pad) 28px;
+  position: relative; z-index: 2; width: min(620px, 44vw); padding: 26px var(--pad) 28px;
   display: flex; flex-direction: column; gap: 13px; pointer-events: none;
 }
 .hero-copy > * { pointer-events: auto }
@@ -62,7 +61,7 @@ button, input, textarea, select { font: inherit; color: inherit }
 .mark { font-weight: 900; font-size: 22px; letter-spacing: -0.03em; display: inline-flex; align-items: center; gap: 8px }
 .mark svg { width: 22px; height: 22px }
 .mast .by { font-size: 13px; color: var(--ink-2) }
-.hero h1 { font-size: clamp(32px, 3.7vw, 48px); line-height: 1.04; font-weight: 800; letter-spacing: -0.032em; max-width: 19ch }
+.hero h1 { font-size: clamp(32px, 3.6vw, 56px); line-height: 1.04; font-weight: 800; letter-spacing: -0.032em; max-width: 19ch }
 .hero h1 em { font-style: normal; color: var(--verm) }
 .hero .lede { font-size: 16px; line-height: 1.5; max-width: 48ch; color: var(--ink-2) }
 .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
@@ -109,7 +108,7 @@ button, input, textarea, select { font: inherit; color: inherit }
 
 /* map chrome */
 .scrub {
-  position: absolute; z-index: 3; right: var(--pad); top: calc(100svh - 104px); bottom: auto; width: min(520px, calc(100% - min(560px, 44vw) - var(--pad)));
+  position: absolute; z-index: 3; right: var(--pad); top: calc(100svh - 104px); bottom: auto; width: min(520px, calc(100% - min(620px, 44vw) - var(--pad)));
   background: color-mix(in srgb, var(--paper) 92%, transparent); border: 1px solid var(--coast); border-radius: 10px;
   padding: 10px 14px 12px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center;
   backdrop-filter: blur(6px)
@@ -243,10 +242,10 @@ tr.sel td { background: var(--paper-2) }
 .cmp .row:not(.me) .bar i { background: var(--ink-3) }
 
 .explain { display: flex; height: 30px; border-radius: 4px; overflow: hidden; margin: 10px 0 6px }
-.explain div { display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden }
+.explain div { display: grid; place-items: center; color: var(--paper); font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden }
 .keyrow { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2) }
 .keyrow span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--c); vertical-align: -1px }
-.tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; color: #fff; white-space: nowrap }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; color: var(--paper); white-space: nowrap }
 select { border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); padding: 8px 10px; min-height: 44px; max-width: 100% }
 
 .caveats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; margin-top: 28px }
@@ -278,7 +277,6 @@ footer a { color: var(--paper) }
 footer ul { margin: 8px 0 0; padding: 0; list-style: none; columns: 2; column-gap: 28px }
 footer li { break-inside: avoid; margin-bottom: 6px }
 footer h3 { color: var(--paper) }
-:root[data-theme=dark] footer, :root:not([data-theme=light]) footer { }
 
 .tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.4; padding: 8px 10px; border-radius: 6px; max-width: 280px; opacity: 0; transition: opacity .12s }
 .tip.on { opacity: 1 }

@@ -171,9 +171,14 @@ def event_table():
     loc = pd.read_parquet(PROC / "event_locations.parquet")
     cls = pd.read_parquet(PROC / "event_classes.parquet")
     ev = ev.merge(loc, on="event_id").merge(cls, on="event_id")
+    # models use the first-alert cause; reporting uses the cause refined from later updates (refine_causes.py)
+    ev["cause_first"] = ev["cause"]
+    if "cause_final" in ev:
+        ev["cause"] = ev["cause_final"]
     nroutes = ev.loc_routes.str.split().map(len)
     ev["info_notice"] = (nroutes >= 10) & ~ev.cause.isin(["weather"]) & ev.severity.isin(["minor", "moderate"])
-    ev["unplanned"] = ~(ev.planned | ev.planned_status | (ev.cause == "planned_work") | ev.info_notice)
+    pe = ev["planned_event"] if "planned_event" in ev else False
+    ev["unplanned"] = ~(ev.planned | ev.planned_status | (ev.cause == "planned_work") | ev.info_notice | pe)
     ev["multi"] = ev.n_updates > 1
     # escalation: worst status the disruption reached across all its updates
     rank = {"minor": 0, "moderate": 1, "major": 2, "suspension": 3}

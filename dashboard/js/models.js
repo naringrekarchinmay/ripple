@@ -51,7 +51,7 @@ export function durationFeatures(m, a) {
   const idx = (arr, v, dflt) => { const i = arr.indexOf(v); return i < 0 ? dflt : i; };
   push(idx(m.causes, a.cause, m.causes.length));
   push(idx(m.sevs, a.severity, 1));
-  for (const s of m.status) push(a.status.includes(s) ? 1 : 0);
+  for (const s of m.status) push(a.status.some(x => x.includes(s)) ? 1 : 0);   // substring, as pandas str.contains
   for (const r of m.routes) push(a.routes.includes(r) ? 1 : 0);
   push(a.routes.length);
   push(idx(m.loct, a.loc_type, 4));

@@ -59,7 +59,7 @@ def main():
 <h3>Worst disruptions this year</h3>
 <ul>{worst}</ul>
 <h3>What to watch</h3>
-<p>The {e(A['route'])} line lost the most time in total ({M(A['rh'])} rider-hours){' and the most per rider' if worst_per['route'] == A['route'] else f", while the {e(worst_per['route'])} lost the most per rider"}. On the ridership side, {ex['none']:.0%} of station-days that fell well short of expected have no matching alert. Publishing planned-work closures alongside alerts would let those be explained, or caught.</p>
+<p>The {e(A['route'])} line lost the most time in total ({M(A['rh'])} rider-hours){' and the most per rider' if worst_per['route'] == A['route'] else f", while the {e(worst_per['route'])} lost the most per rider"}. On the ridership side, {ex['none']:.0%} of station-days that fell well short of expected have no matching alert. Joining the MTA's General Orders (planned work) is the next step to sort planned closures from problems nobody reported.</p>
 """
     meta = f"Drafted by Claude on {date.today():%B %-d, %Y} from the figures on this page. Rider-hours are model estimates."
     (WEB / "brief.json").write_text(json.dumps({"html": " ".join(html.split()), "meta": meta}))

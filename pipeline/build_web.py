@@ -16,7 +16,7 @@ from impact import Engine, ALIAS, DELAY, KNOCK_ON, NO_LOC_SHARE  # noqa: E402
 CAUSE_LABEL = {
     "signals": "Signals & switches", "train_mechanical": "Train mechanical", "brakes_activated": "Brakes activated",
     "police": "Police activity", "medical": "Sick or injured rider", "person_on_track": "Person on tracks",
-    "fire_smoke_debris": "Fire, smoke & debris", "track": "Track defects", "power": "Power", "crew": "Crew shortage",
+    "fire_smoke_debris": "Fire, smoke & debris", "track": "Track work & defects", "power": "Power", "crew": "Crew shortage",
     "weather": "Weather", "congestion": "Crowding & events", "other": "Other",
 }
 
